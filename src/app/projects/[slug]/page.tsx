@@ -5,7 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Download,
   ExternalLink,
+  Keyboard,
+  Lock,
 } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -67,6 +70,17 @@ export default async function ProjectDetailPage({
           <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono font-medium">
             Category: {project.category}
           </span>
+          {project.releaseTag && (
+            <span className="rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-1.5 font-mono font-medium text-[#10B981]">
+              Release {project.releaseTag}
+            </span>
+          )}
+          {project.sourceBadge && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono font-medium text-zinc-300">
+              <Lock className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+              <span>{project.sourceBadge}</span>
+            </span>
+          )}
           {project.repoLinks.map((repo) => (
             <a
               key={repo.url}
@@ -79,6 +93,15 @@ export default async function ProjectDetailPage({
               <span>{repo.label}</span>
             </a>
           ))}
+          {project.downloads && project.downloads.length > 0 && (
+            <a
+              href="#downloads"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981] px-4 py-1.5 font-semibold text-[#050505] transition hover:bg-white"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Download {project.releaseTag ?? "Release"}</span>
+            </a>
+          )}
           {project.liveLink && (
             <a
               href={project.liveLink}
@@ -94,13 +117,13 @@ export default async function ProjectDetailPage({
       </PageHeader>
 
       {/* 2. White Visual Hero & Case Study Narrative */}
-      <section className="border-b border-[#E4E4E7] bg-white py-14 text-[#09090B] sm:py-20">
+      <section className="border-b border-[#E4E4E7] bg-white py-12 text-[#09090B] sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#0A0A0C] p-3 sm:p-5">
+          <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#0A0A0C] p-2.5 sm:p-5">
             <MediaFrame
               media={project.thumbnail}
               showPlaceholderBadge={!project.thumbnail.imagePath}
-              className="min-h-[300px] sm:min-h-[420px]"
+              className="min-h-[210px] sm:min-h-[360px] lg:min-h-[420px]"
             />
           </div>
 
@@ -164,10 +187,127 @@ export default async function ProjectDetailPage({
                   ))}
                 </ul>
               </div>
+
+              {project.usage && (
+                <div id="usage" className="rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-6 sm:p-7">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#059669] uppercase">
+                    INSTALLATION &amp; USAGE GUIDE
+                  </p>
+                  <h2 className="mt-2 font-heading text-2xl font-bold text-[#09090B]">
+                    How to Install &amp; Use
+                  </h2>
+                  <ol className="mt-5 space-y-3">
+                    {project.usage.steps.map((step, idx) => (
+                      <li
+                        key={step}
+                        className="flex items-start gap-3.5 rounded-xl border border-[#E4E4E7] bg-white p-4 text-sm text-[#09090B]"
+                      >
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#09090B] font-mono text-[11px] font-bold text-[#10B981]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="leading-relaxed">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+
+                  {project.usage.shortcuts && project.usage.shortcuts.length > 0 && (
+                    <div className="mt-6 rounded-xl border border-[#E4E4E7] bg-white p-4">
+                      <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#09090B] uppercase">
+                        <Keyboard className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                        <span>Keyboard Shortcuts</span>
+                      </div>
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {project.usage.shortcuts.map((sc) => (
+                          <div
+                            key={sc.keys}
+                            className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E4E7] bg-[#F6F6F7] px-3 py-2 text-xs"
+                          >
+                            <kbd className="shrink-0 rounded border border-[#E4E4E7] bg-white px-2 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap text-[#09090B]">
+                              {sc.keys}
+                            </kbd>
+                            <span className="text-right text-[#52525B]">{sc.action}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.usage.notes && project.usage.notes.length > 0 && (
+                    <ul className="mt-4 space-y-1.5 text-xs text-[#52525B]">
+                      {project.usage.notes.map((note) => (
+                        <li key={note} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669]" />
+                          <span className="leading-relaxed">{note}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Sticky Sidebar */}
             <aside className="space-y-6 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+              {project.downloads && project.downloads.length > 0 && (
+                <div
+                  id="downloads"
+                  className="rounded-2xl border border-[#09090B] bg-[#09090B] p-6 text-white"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-mono text-xs font-semibold tracking-[0.16em] text-[#10B981] uppercase">
+                      Releases &amp; Downloads
+                    </h2>
+                    {project.releaseTag && (
+                      <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                        {project.releaseTag}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-4 space-y-2.5">
+                    {project.downloads.map((dl) => (
+                      <a
+                        key={dl.fileName}
+                        href={dl.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.04] p-3 transition hover:border-[#10B981] hover:bg-white/[0.08]"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p className="truncate text-xs font-semibold text-white">
+                              {dl.label}
+                            </p>
+                            {dl.recommended && (
+                              <span className="rounded bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#10B981] uppercase">
+                                Recommended
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 truncate font-mono text-[10px] text-zinc-400">
+                            {dl.platform}
+                            {dl.size ? ` · ${dl.size}` : ""}
+                          </p>
+                        </div>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition group-hover:border-[#10B981] group-hover:bg-[#10B981] group-hover:text-[#050505]">
+                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                  {project.releaseUrl && (
+                    <a
+                      href={project.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-zinc-300 underline underline-offset-4 transition hover:text-white"
+                    >
+                      <span>View GitHub Release Notes</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
+
               <div className="rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-6">
                 <h2 className="font-mono text-xs font-semibold tracking-[0.16em] text-[#09090B] uppercase">
                   Direct Contributions

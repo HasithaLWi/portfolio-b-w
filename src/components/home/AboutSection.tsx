@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { capabilities, developer, sectionContent } from "@/lib/data";
+import { capabilities, developer, getPublishedProjects, sectionContent } from "@/lib/data";
 import { IconRenderer } from "@/components/ui/IconRenderer";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -9,7 +9,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-b border-[#E4E4E7] bg-white py-20 text-[#09090B] sm:py-28"
+      className="relative border-b border-[#E4E4E7] bg-white py-16 text-[#09090B] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Split Intro (Zentynova IntroSection Rhythm) */}
@@ -31,14 +31,14 @@ export function AboutSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#059669]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#059669]"
               >
-                <span>Browse All 12 Projects</span>
+                <span>Browse All {getPublishedProjects().length} Projects</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-6 py-3 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-6 py-3 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
               >
                 <span>Discuss a Project</span>
               </Link>

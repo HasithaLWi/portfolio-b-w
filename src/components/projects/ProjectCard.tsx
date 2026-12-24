@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Lock } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import type { Project } from "@/lib/data";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -27,9 +27,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <span className="font-mono font-semibold tracking-[0.14em] text-[#059669] uppercase">
             {project.categoryLabel}
           </span>
-          <span className="rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#09090B]">
-            {project.projectType} · {project.year}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {project.releaseTag && (
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#047857]">
+                {project.releaseTag}
+              </span>
+            )}
+            <span className="rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#09090B]">
+              {project.projectType} · {project.year}
+            </span>
+          </div>
         </div>
 
         <h3 className="mt-2.5 font-heading text-xl font-semibold text-[#09090B]">
@@ -85,7 +92,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {project.sourceBadge && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-2.5 py-1 font-mono text-[10px] font-medium whitespace-nowrap text-[#52525B]">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              <span>{project.sourceBadge}</span>
+            </span>
+          )}
+          {project.downloads && project.downloads.length > 0 && (
+            <Link
+              href={`/projects/${project.slug}#downloads`}
+              title={`Download ${project.releaseTag ?? "Release"}`}
+              aria-label={`Download ${project.title}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#059669] transition hover:border-[#059669] hover:bg-emerald-50 sm:h-8 sm:w-8"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
           {project.repoLinks.map((repo) => (
             <a
               key={repo.url}
@@ -94,7 +117,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               title={`${project.title} — ${repo.label}`}
               aria-label={`${project.title} ${repo.label}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7] sm:h-8 sm:w-8"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
             </a>
@@ -106,14 +129,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               title="Live Deployment"
               aria-label={`${project.title} Live Site`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#059669] hover:text-[#059669]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#059669] hover:text-[#059669] sm:h-8 sm:w-8"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           )}
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#09090B] transition hover:text-[#059669]"
+            className="inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#09090B] transition hover:text-[#059669]"
           >
             <span>Case Study</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

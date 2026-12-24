@@ -47,7 +47,7 @@ function SkillIcon({ name, className }: { name: string; className?: string }) {
   if (n.includes("react") || n.includes("next") || n.includes("vite")) {
     return <Code2 className={className} aria-hidden="true" />;
   }
-  if (n.includes("typescript") || n.includes("javascript") || n.includes("python") || n === "java" || n === "c#") {
+  if (n.includes("typescript") || n.includes("javascript") || n.includes("python") || n === "java" || n === "c#" || n === "kotlin") {
     return <FileCode2 className={className} aria-hidden="true" />;
   }
   if (n === "rust" || n.includes("ffmpeg") || n.includes("docker")) {
@@ -62,7 +62,7 @@ function SkillIcon({ name, className }: { name: string; className?: string }) {
   if (n.includes("firebase")) {
     return <Flame className={className} aria-hidden="true" />;
   }
-  if (n.includes("javafx") || n.includes("electron")) {
+  if (n.includes("javafx") || n.includes("electron") || n.includes("tauri")) {
     return <Monitor className={className} aria-hidden="true" />;
   }
   if (n.includes("gemini") || n.includes("jupyter") || n.includes("skia")) {
@@ -98,7 +98,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] py-20 text-white sm:py-28"
+      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] py-16 text-white sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -128,7 +128,7 @@ export function SkillsSection() {
             type="button"
             onClick={() => setActiveTab("all")}
             className={cn(
-              "cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold transition",
+              "min-h-[38px] cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold whitespace-nowrap transition",
               activeTab === "all"
                 ? "bg-white text-[#050505]"
                 : "border border-white/12 bg-white/[0.04] text-zinc-400 hover:border-white/30 hover:text-white"
@@ -142,7 +142,7 @@ export function SkillsSection() {
               type="button"
               onClick={() => setActiveTab(cat.id)}
               className={cn(
-                "cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold transition",
+                "min-h-[38px] cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold whitespace-nowrap transition",
                 activeTab === cat.id
                   ? "bg-white text-[#050505]"
                   : "border border-white/12 bg-white/[0.04] text-zinc-400 hover:border-white/30 hover:text-white"
@@ -188,7 +188,7 @@ export function SkillsSection() {
                     </div>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3">
                     {categorySkills.map((skill) => {
                       const projectCount = getContributionCount(skill.name);
                       const showCount =
@@ -199,17 +199,17 @@ export function SkillsSection() {
                       return (
                         <div
                           key={skill.name}
-                          className="group flex items-center gap-3.5 rounded-xl border border-white/10 bg-[#0A0A0C] p-3.5 transition hover:border-[#10B981]/45"
+                          className="group flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#0A0A0C] p-2.5 transition hover:border-[#10B981]/45 sm:gap-3.5 sm:p-3.5"
                         >
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200 transition group-hover:border-[#10B981]/40 group-hover:text-[#10B981]">
                             <SkillIcon name={skill.name} className="h-4 w-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-zinc-100">
+                            <p className="truncate text-xs font-semibold text-zinc-100 sm:text-sm">
                               {skill.name}
                             </p>
                             {showCount && (
-                              <p className="font-mono text-[11px] text-zinc-500">
+                              <p className="font-mono text-[10px] text-zinc-500 sm:text-[11px]">
                                 {projectCount === 1
                                   ? "1 project"
                                   : `${projectCount} projects`}

@@ -23,7 +23,7 @@ export function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-[#050505] pt-32 pb-16 text-white sm:pt-36 sm:pb-20">
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#050505] pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
       <div
         aria-hidden="true"
         className="obsidian-radial-glow pointer-events-none absolute inset-0"

@@ -37,6 +37,21 @@ export interface RepoLink {
   url: string;
 }
 
+export interface ReleaseDownload {
+  label: string;
+  fileName: string;
+  platform: string;
+  size?: string;
+  url: string;
+  recommended?: boolean;
+}
+
+export interface ProjectUsageGuide {
+  steps: string[];
+  notes?: string[];
+  shortcuts?: { keys: string; action: string }[];
+}
+
 export interface MediaAsset {
   title: string;
   caption: string;
@@ -76,7 +91,12 @@ export interface Project {
   techStack: string[];
   contributions: string[];
   repoLinks: RepoLink[];
+  sourceBadge?: string;
   liveLink?: string;
+  releaseTag?: string;
+  releaseUrl?: string;
+  downloads?: ReleaseDownload[];
+  usage?: ProjectUsageGuide;
   featured: boolean;
   published: boolean;
   isPlaceholderStub?: boolean;
@@ -95,9 +115,20 @@ export interface CapabilityItem {
 
 export interface TimelineEntry {
   title: string;
-  organization: string;
-  period: string;
-  description: string;
+  organization?: string;
+  period?: string;
+  description?: string;
+  tags?: string[];
+}
+
+export interface CertificateEntry {
+  title: string;
+  issuer: string;
+  instructor?: string;
+  issuedDate: string;
+  credentialId: string;
+  verifyUrl: string;
+  pdfUrl: string;
   tags?: string[];
 }
 
@@ -116,7 +147,7 @@ export interface SkillCategory {
 export const siteConfig = {
   monogram: "HW",
   wordmark: "HASITHA WIJESINGHE",
-  siteTitle: "Hasitha Wijesinghe — Software Engineer Intern & Full-Stack Builder",
+  siteTitle: "Hasitha Wijesinghe — Software Engineering Undergraduate",
   siteDescription:
     "Software engineer building production web platforms, React Native mobile apps, desktop systems, and applied AI & data workflows.",
   siteUrl: "https://hasithalwi.vercel.app",
@@ -138,14 +169,16 @@ export const siteConfig = {
   footerExploreLinks: [
     { label: "Home", href: "/" },
     { label: "About & Capabilities", href: "/#about" },
-    { label: "Experience & Education", href: "/#resume" },
+    { label: "Education & Experience", href: "/#resume" },
     { label: "Skills Matrix", href: "/#skills" },
   ] satisfies NavLinkItem[],
   footerWorkLinks: [
-    { label: "All Projects (12)", href: "/projects" },
+    { label: "All Projects", href: "/projects" },
+    { label: "MobiDock Desktop", href: "/projects/mobidock-desktop" },
+    { label: "MobiDock Android App", href: "/projects/mobidock-android" },
+    { label: "FloatDeck Workspace", href: "/projects/floatdeck" },
     { label: "Scanqivo Mobile App", href: "/projects/scanqivo" },
-    { label: "AureviLux Platform", href: "/projects/aurevilux" },
-    { label: "ETec Manager", href: "/projects/etec-manager" },
+    { label: "Ovriax POS", href: "/projects/ovriax-pos" },
     { label: "Contact & Inquiries", href: "/contact" },
   ] satisfies NavLinkItem[],
 } as const;
@@ -155,11 +188,12 @@ export const developer = {
   name: "Hasitha Wijesinghe",
   firstName: "Hasitha",
   lastName: "Wijesinghe",
-  role: "Software Engineer Intern",
+  role: "Software Engineering Undergraduate",
   roles: [
-    "Software Engineer Intern",
+    "Software Engineering Undergraduate",
     "Full-Stack Web Engineer",
-    "Mobile App Developer (React Native)",
+    "Mobile App Developer",
+    "Back-End Developer",
     "Desktop & Systems Architect",
   ],
   statusText: "Available for work",
@@ -184,7 +218,7 @@ export const developer = {
 
 export const heroConfig = {
   frameCode: "HW // 01",
-  frameLabel: "SOFTWARE ENGINEER INTERN · SRI LANKA",
+  frameLabel: "Software Engineering Undergraduate · SRI LANKA",
   hoverHint: "Move cursor across hero to reveal engineering blueprint",
   roleSwitchIntervalMs: 3200,
   primaryCta: { label: "Explore Work", href: "/#projects" },
@@ -207,17 +241,17 @@ export const sectionContent = {
     ],
   },
   resume: {
-    eyebrow: "RESUME & CREDENTIALS",
-    heading: "Experience & Education",
+    eyebrow: "CREDENTIALS & BACKGROUND",
+    heading: "Education, Certifications & Experience",
     description:
-      "Hands-on delivery across freelance full-stack systems, desktop operations software, mobile development, and formal Software Engineering studies.",
+      "Academic foundation in Software Engineering, verified machine learning credentials, student leadership, and hands-on engineering builds.",
   },
   projects: {
     eyebrow: "SELECTED WORK",
     heading: "Projects built from idea to deployment.",
     description:
       "Every card outlines the architecture, tech stack, and my direct engineering contribution. Placeholder frames are ready for upcoming screenshots and demo clips.",
-    viewAllLabel: "View All 12 Projects",
+    viewAllLabel: "View All Projects",
   },
   skills: {
     eyebrow: "TECHNICAL TOOLKIT",
@@ -240,9 +274,9 @@ export const sectionContent = {
       "Share details about your software project, role opening, or technical collaboration — or reach out directly via email, GitHub, or LinkedIn.",
     inquiryTypes: [
       "Full-Stack Web Project",
-      "Mobile App Development (React Native)",
+      "Mobile App Development",
       "Desktop / POS Software System",
-      "AI Automation & Data Analysis",
+      "AI & Data Analysis",
       "Job / Internship Opportunity",
       "General Inquiry",
     ],
@@ -263,18 +297,18 @@ export const capabilities: CapabilityItem[] = [
     title: "Mobile App Development",
     description:
       "Cross-platform Android and iOS apps with hardware camera scanning, LAN POS bridges, and 60fps Skia gameplay.",
-    stackPreview: ["React Native", "Expo Router", "Skia", "Firebase"],
+    stackPreview: ["React Native", "Expo", "Kotlin", "Skia"],
   },
   {
     icon: "monitor",
     title: "Desktop & Systems Software",
     description:
       "Offline-capable inventory suites, thermal/retail POS software, and high-performance native media utilities.",
-    stackPreview: ["JavaFX", "Electron", "Python GUI", "Rust"],
+    stackPreview: ["Rust", "Tauri", "JavaFX", "Electron"],
   },
   {
     icon: "barChart",
-    title: "AI, Automation & Data Science",
+    title: "AI & Data Science",
     description:
       "Clinical risk modeling pipelines, OCR-assisted study generators, and multi-provider LLM workflow integrations.",
     stackPreview: ["Python", "Jupyter", "Gemini API", "Pandas"],
@@ -295,26 +329,7 @@ export const capabilities: CapabilityItem[] = [
   },
 ];
 
-// ── 5. Work Experience & Education ────────────────────────────────────────────
-export const experiences: TimelineEntry[] = [
-  {
-    title: "Freelance Full-Stack & Mobile Developer",
-    organization: "Remote / Self-Employed",
-    period: "2025 – Present",
-    description:
-      "Designed, engineered, and deployed web storefronts, Express/Spring Boot REST APIs, and cross-platform React Native (Expo) mobile applications with real-time cloud synchronization.",
-    tags: ["React", "Next.js", "React Native", "TypeScript", "Node.js", "Spring Boot"],
-  },
-  {
-    title: "Desktop & Business Systems Developer",
-    organization: "Remote / Local Client Delivery",
-    period: "2025 – Present",
-    description:
-      "Built structured native desktop applications in JavaFX, Hibernate ORM, Python, Electron, and Rust — replacing fragmented spreadsheets with transactional billing, stock control, and automated document tooling.",
-    tags: ["JavaFX", "Hibernate", "MySQL", "Electron", "Python", "Rust"],
-  },
-];
-
+// ── 5. Education, Certifications & Experience ─────────────────────────────────
 export const education: TimelineEntry[] = [
   {
     title: "B.Sc. (Hons) in Software Engineering",
@@ -322,7 +337,56 @@ export const education: TimelineEntry[] = [
     period: "2025 – Present",
     description:
       "Specializing in Object-Oriented Programming, Layered & ORM Architecture, Relational Databases, Enterprise Web Services, Mobile Application Development, and Python for Data Science & AI.",
-    tags: ["Software Architecture", "DBMS", "Mobile Dev", "Data Science & AI"],
+    tags: ["JAVA", "JAVASCRIPT", "PYTHON", "Software Architecture", "DBMS", "Mobile Dev", "Data Science & AI"],
+  },
+  {
+    title: "General Certificate of Education (Advanced Level)",
+    organization: "Physical Science Stream · G.C.E. A/L",
+    period: "2023",
+    tags: ["Combined Mathematics: C", "Physics: C", "Chemistry: C"],
+  },
+  {
+    title: "General Certificate of Education (Ordinary Level)",
+    organization: "G.C.E. O/L Examination",
+    period: "2019",
+    tags: ["7 A's", "1 B", "1 C"],
+  },
+];
+
+export const certificates: CertificateEntry[] = [
+  {
+    title: "Supervised Machine Learning: Regression and Classification",
+    issuer: "DeepLearning.AI & Stanford Online · Coursera",
+    instructor: "Andrew Ng",
+    issuedDate: "Aug 31, 2026",
+    credentialId: "H4DT7XS4K9F6",
+    verifyUrl: "https://coursera.org/verify/H4DT7XS4K9F6",
+    pdfUrl: "/certificates/Coursera%20H4DT7XS4K9F6.pdf",
+    tags: [
+      "Linear Regression",
+      "Logistic Regression",
+      "Gradient Descent",
+      "Machine Learning",
+    ],
+  },
+];
+
+export const experiences: TimelineEntry[] = [
+  {
+    title: "Student Committee Member",
+    organization: "IJSE Student Committee",
+    period: "2025 – Present",
+    description:
+      "Active member of the IJSE Student Committee contributing to student initiatives, technical sessions, peer collaboration, and cohort event coordination.",
+    tags: ["Student Leadership", "Event Coordination", "Team Collaboration", "Community"],
+  },
+  {
+    title: "Independent Software & Academic Projects",
+    organization: "Self-Directed & IJSE Coursework",
+    period: "2025 – Present",
+    description:
+      "Designed, architected, and shipped full-stack web applications, React Native & Kotlin mobile tools, Rust/Tauri & JavaFX desktop systems, and applied Python & machine learning pipelines.",
+    tags: ["Next.js", "React Native", "Kotlin", "Rust", "Tauri", "JavaFX", "Spring Boot"],
   },
 ];
 
@@ -333,51 +397,81 @@ export const projects: Project[] = [
     slug: "scanqivo",
     title: "Scanqivo",
     category: "Mobile",
-    categoryLabel: "Mobile Inventory & POS Companion",
+    categoryLabel: "Mobile Inventory, QR Studio & Web Portal",
     projectType: "Mobile App",
     year: "2026",
-    role: "Mobile & Cloud Architect",
+    role: "Mobile & Full-Stack Architect",
     shortDescription:
-      "React Native (Expo) mobile stock manager featuring cloud inventory sync, a standalone QR & Barcode Studio, and a Wi-Fi External POS Scanner for desktop systems.",
+      "React Native (Expo) mobile inventory app featuring cloud Stock Management, a standalone QR & Barcode Studio, a Wi-Fi External POS Scanner, and a Next.js APK/admin web portal.",
     techStack: [
       "React Native",
       "Expo",
+      "Next.js",
       "TypeScript",
       "Firebase",
       "Supabase",
       "Expo Router",
     ],
     contributions: [
-      "React Native & Expo Router Architecture",
-      "Firebase Firestore User-Isolated Sync",
-      "Wi-Fi LAN POS Bridge (:47830)",
-      "QR & Barcode Studio + Gallery Export",
+      "Expo Router Three-Workspace Mobile App",
+      "Firebase Auth, Firestore & atomic barcodeIndex",
+      "Private Supabase Storage + Wi-Fi POS Bridge",
+      "Next.js APK Download & Admin Console",
     ],
     repoLinks: [
       { label: "Mobile App Repo", url: "https://github.com/HasithaLWi/scanqivo" },
-      { label: "Web Companion Repo", url: "https://github.com/HasithaLWi/scanqivo-web" },
+      { label: "Web Portal Repo", url: "https://github.com/HasithaLWi/scanqivo-web" },
     ],
     liveLink: "https://scanqivo.vercel.app",
+    releaseTag: "v1.4.0",
+    releaseUrl: "https://github.com/HasithaLWi/scanqivo/releases/tag/v1.4.0",
+    downloads: [
+      {
+        label: "Scanqivo Android APK",
+        fileName: "Scanqivo-v1.4.0.apk",
+        platform: "Android",
+        size: "122.44 MB",
+        url: "https://github.com/HasithaLWi/scanqivo/releases/download/v1.4.0/Scanqivo-v1.4.0.apk",
+        recommended: true,
+      },
+    ],
+    usage: {
+      steps: [
+        "Download Scanqivo-v1.4.0.apk directly from GitHub Releases or scan the live QR code on scanqivo.vercel.app.",
+        "Sign in via Firebase Auth on mobile, then select Stock Manager, QR & Barcode Studio, or External POS Scanner from the Workspace Hub.",
+        "For wireless desktop POS scanning, connect your phone and POS terminal to the same Wi-Fi network and pair over TCP port 47830.",
+      ],
+      notes: [
+        "QR & Barcode Studio runs 100% offline on-device without touching cloud inventory.",
+        "New mobile user approvals and product limits are managed by admins on the Scanqivo Web console.",
+      ],
+    },
     featured: true,
     published: true,
     thumbnail: {
-      title: "Scanqivo Mobile Inventory Hub",
-      caption: "Three focused workspaces: Cloud Stock Manager, QR Studio, and Wireless POS Scanner.",
+      title: "Scanqivo Mobile & Web Ecosystem",
+      caption: "Cloud Stock Manager, QR & Barcode Studio, Wi-Fi POS Bridge, and Next.js Admin Portal.",
       placeholderVariant: "mobile",
-      highlights: ["Expo SDK 58", "Wi-Fi POS Bridge", "Firestore + Supabase"],
+      highlights: ["Expo SDK 58", "Wi-Fi POS (:47830)", "Vercel Admin Portal"],
     },
     screenshots: [
       {
         title: "Startup Workspace Hub & Continuous Scanner",
-        caption: "Switch seamlessly between stock control, standalone code generation, and live POS scanning.",
+        caption: "Switch cleanly between Stock Manager, QR & Barcode Studio, and External POS Scanner.",
         placeholderVariant: "mobile",
         highlights: ["Continuous Camera Scan", "Auto-Open Preference"],
       },
       {
         title: "QR & Barcode Studio",
-        caption: "Generate, customize, save to gallery, and share printable barcodes offline.",
+        caption: "Decode Wi-Fi/URLs/codes and generate custom PNG labels with Share & Save to Gallery.",
         placeholderVariant: "mobile",
         highlights: ["PNG Export", "On-Device Share"],
+      },
+      {
+        title: "Scanqivo Web — APK Portal & Admin Console",
+        caption: "Public Android APK QR release page + protected Firebase Admin approval console.",
+        placeholderVariant: "dashboard",
+        highlights: ["GitHub Releases APK", "Admin Approvals"],
       },
     ],
     videos: [
@@ -389,23 +483,445 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        "Scanqivo unites three operational mobile workflows under one Expo app: Firebase-backed inventory tracking with O(1) barcode uniqueness lookups, an offline QR & Barcode Studio, and a local Wi-Fi HTTP companion that turns any phone into a wireless barcode gun for desktop POS software.",
+        "Scanqivo unites three focused mobile workspaces under one Expo app (v1.2.4) alongside a live Next.js companion web portal: cloud-synced inventory with LKR value KPIs and O(1) barcode uniqueness checks, an offline QR & Barcode Studio, and a local Wi-Fi HTTP companion turning any phone into a wireless POS scanner.",
       challenge:
-        "Retailers often rely on dedicated hardware scanners or struggle to keep stock adjustments synchronized cleanly across mobile devices without exposing private product images publicly.",
+        "Retail teams need fast continuous camera scanning without clutter, private product photos that aren't exposed publicly, and a frictionless distribution & approval portal for Android APK testers.",
       solution:
-        "Built strict per-user Firestore security rules paired with signed private Supabase Storage URLs, SecureStore-encrypted LAN pairing credentials, and an offline stocktake queue for uninterrupted floor audits.",
+        "Built strict user-isolated Firestore rules backed by Firebase-JWT-authenticated private Supabase Storage buckets, SecureStore-encrypted LAN POS pairing (:47830), and a Next.js web portal (`scanqivo-web`) handling GitHub Release APK downloads and admin account/product-limit controls.",
       architecture:
-        "Expo Router file-based navigation backed by three specialized contexts (AuthContext, InventoryContext, PosCompanionContext) communicating cleanly with Firebase Auth/Firestore, Supabase Storage, and the shop LAN HTTP bridge.",
+        "Expo Router app (`AuthContext`, `InventoryContext`, `PosCompanionContext`) paired with a Next.js 16 portal using `firebase-admin` and Supabase service-role cleanup routes.",
       keyFeatures: [
-        "Real-time cloud stock ledger with 50-item capped scan history & movement audit logs",
-        "Standalone QR & Barcode Studio supporting direct PNG export and device gallery saving",
-        "Wireless External POS Scanner pairing over local Wi-Fi (:47830) with offline draft resilience",
-        "Atomic barcodeIndex duplicate protection during transactional product creation",
+        "Continuous `expo-camera` scanner with torch, scan lock, deep-link QR (`scanqivo://product/{id}`), and 20-item paginated grid",
+        "Standalone QR & Barcode Studio supporting URL, Wi-Fi, text, and unique codes with Share & Gallery export",
+        "Local shop Wi-Fi External POS Bridge (:47830) with offline stocktake queue resilience",
+        "Companion Next.js portal resolving GitHub Release APKs with scannable QR and admin approval console",
       ],
       outcomes: [
-        "Unified three standalone store utilities into a single cohesive React Native codebase",
-        "Eliminated wired barcode scanner dependency for desktop POS counters",
-        "Paired with a Next.js web companion portal deployed live on Vercel",
+        "Shipped unified v1.2.4 mobile ecosystem plus live Next.js portal at scanqivo.vercel.app",
+        "Enforced atomic `barcodeIndex` transactions and 50-record capped movement/scan audit logs",
+      ],
+    },
+  },
+  {
+    id: "p-mobidock-desktop",
+    slug: "mobidock-desktop",
+    title: "MobiDock — Desktop Suite",
+    category: "Desktop",
+    categoryLabel: "Windows Rust + Tauri + wgpu Bridge",
+    projectType: "Systems Software",
+    year: "2026",
+    role: "Rust & Desktop Systems Architect",
+    shortDescription:
+      "Windows desktop host for MobiDock (DeskBridge) combining a 5-crate Rust daemon, Tauri v2 + React control hub, native wgpu screen mirror viewport, and USB/Wi-Fi encrypted pairing.",
+    techStack: [
+      "Rust",
+      "Tauri",
+      "wgpu",
+      "React",
+      "TypeScript",
+      "Protobuf",
+      "Win32 API",
+    ],
+    contributions: [
+      "5-Crate Rust Workspace (protocol, transport, mirror, win-native, daemon)",
+      "Native wgpu YUV->RGB Screen Mirror & Gaming Keymapper",
+      "Tauri v2 + React Control Hub (Zero Video IPC Bottleneck)",
+      "USB ADB Tunnel + mDNS Wi-Fi TLS 1.3 & AES-256-GCM",
+    ],
+    repoLinks: [
+      { label: "Monorepo (Desktop + Android)", url: "https://github.com/HasithaLWi/mobile-desk-port" },
+    ],
+    releaseTag: "v0.6.0",
+    releaseUrl: "https://github.com/HasithaLWi/mobile-desk-port/releases/tag/v0.6.0",
+    downloads: [
+      {
+        label: "Windows Installer (NSIS)",
+        fileName: "MobiDock-Windows-v0.6.0-setup.exe",
+        platform: "Windows x64",
+        size: "5.36 MB",
+        url: "https://github.com/HasithaLWi/mobile-desk-port/releases/download/v0.6.0/MobiDock-Windows-v0.6.0-setup.exe",
+        recommended: true,
+      },
+      {
+        label: "Windows Portable Executable",
+        fileName: "MobiDock-Windows-v0.6.0.exe",
+        platform: "Windows x64 (Portable)",
+        size: "21.14 MB",
+        url: "https://github.com/HasithaLWi/mobile-desk-port/releases/download/v0.6.0/MobiDock-Windows-v0.6.0.exe",
+      },
+      {
+        label: "SHA256 Checksums",
+        fileName: "SHA256SUMS.txt",
+        platform: "Verification",
+        url: "https://github.com/HasithaLWi/mobile-desk-port/releases/download/v0.6.0/SHA256SUMS.txt",
+      },
+    ],
+    usage: {
+      steps: [
+        "Download and install MobiDock-Windows-v0.6.0-setup.exe (or run standalone MobiDock-Windows-v0.6.0.exe directly on Windows 10/11).",
+        "Install the companion MobiDock Android App on your phone and connect over USB (ADB) or the same local Wi-Fi network.",
+        "Open the Tauri Control Hub to discover your device via mDNS or ADB tunnel and approve the pairing handshake.",
+        "Use the native wgpu viewport for hardware-decoded screen mirroring, gaming keymapper profiles, clipboard sync, and file transfers.",
+      ],
+      notes: [
+        "Shares the HasithaLWi/mobile-desk-port monorepo with MobiDock Android App (`desktop/` crates & `tauri-app`).",
+        "Decouples the Tauri React UI from the native wgpu mirror viewport to avoid WebView video IPC overhead.",
+      ],
+    },
+    featured: true,
+    published: true,
+    thumbnail: {
+      title: "MobiDock Desktop Control Hub (v0.6.0)",
+      caption: "Rust + Tauri v2 control center paired with a native wgpu mirroring viewport.",
+      placeholderVariant: "dashboard",
+      highlights: ["Rust + wgpu", "NSIS + Portable .exe", "USB ADB & Wi-Fi TLS"],
+    },
+    screenshots: [
+      {
+        title: "Tauri Control Hub & Paired Devices",
+        caption: "Manage USB/Wi-Fi pairing, clipboard sync, file transfers, and session security.",
+        placeholderVariant: "dashboard",
+        highlights: ["P-256 ECDH + AES-GCM", "Tauri v2"],
+      },
+      {
+        title: "Native wgpu Mirror Viewport & Keymapper",
+        caption: "Direct YUV->RGB rendering viewport decoupled from webview IPC with keymapper profiles.",
+        placeholderVariant: "terminal",
+        highlights: ["Native wgpu", "Low-Latency Mirror"],
+      },
+    ],
+    videos: [
+      {
+        title: "MobiDock Desktop Setup & Mirroring Demo",
+        caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
+        duration: "03:00",
+      },
+    ],
+    caseStudy: {
+      overview:
+        "The Windows desktop half of MobiDock (DeskBridge v0.6.0) is a zero-cloud device bridge engine written in Rust — combining five modular workspace crates (`bridge-protocol`, `bridge-transport`, `bridge-win-native`, `bridge-mirror`, `bridge-daemon`), a Tauri v2 React control hub, and a native `wgpu` rendering viewport.",
+      challenge:
+        "Streaming Android screen frames and real-time input events through browser/WebView IPC adds serialization overhead and frame jitter.",
+      solution:
+        "Isolated the lightweight Tauri v2 React control center from a dedicated native `wgpu` YUV→RGB decoding viewport, communicating directly with the Rust `bridge-daemon` over binary 16-byte envelopes and compact 24-byte HID/sensor packets.",
+      architecture:
+        "Shared `proto/bridge.proto` contract compiled via `prost`, dual transport (`USB ADB` tunnels + `mDNS` Wi-Fi TLS 1.3 TCP / AEAD UDP), and P-256 ECDH + HKDF-SHA256 + AES-256-GCM session encryption.",
+      keyFeatures: [
+        "Five-crate Rust workspace runnable via `cargo test --workspace` with Windows Win32 adapters",
+        "Native `wgpu` YUV→RGB hardware decode viewport with gaming keymapper profiles",
+        "Zero-cloud local pairing over USB ADB or Wi-Fi TLS 1.3 + encrypted UDP datagrams",
+        "Automated GitHub Releases delivering both NSIS installer (`setup.exe`) and portable `.exe` + SHA256SUMS",
+      ],
+      outcomes: [
+        "Eliminated WebView IPC video bottlenecks by separating the native `wgpu` mirror window",
+        "Published checksummed v0.6.0 Windows installer and portable release binaries",
+      ],
+    },
+  },
+  {
+    id: "p-mobidock-android",
+    slug: "mobidock-android",
+    title: "MobiDock — Android Companion App",
+    category: "Mobile",
+    categoryLabel: "Kotlin & Jetpack Compose Bridge App",
+    projectType: "Mobile App",
+    year: "2026",
+    role: "Android & Protocol Engineer",
+    shortDescription:
+      "Android companion app (Kotlin + Jetpack Compose) for MobiDock Desktop featuring one-tap MediaProjection mirroring, touchpad input, Camera2/Audio streaming, sensors, and BiometricPrompt pairing.",
+    techStack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Android",
+      "Protobuf",
+      "TLS 1.3",
+    ],
+    contributions: [
+      "Jetpack Compose Companion UI (Standard & Full Flavors)",
+      "Pure-Kotlin `core-protocol` Binary & Crypto Module",
+      "One-Tap MediaProjection Screen Sharing & Touchpad",
+      "Camera2, AudioRecord, SensorManager & BiometricPrompt",
+    ],
+    repoLinks: [
+      { label: "Monorepo (Android + Desktop)", url: "https://github.com/HasithaLWi/mobile-desk-port" },
+    ],
+    releaseTag: "v0.6.0",
+    releaseUrl: "https://github.com/HasithaLWi/mobile-desk-port/releases/tag/v0.6.0",
+    downloads: [
+      {
+        label: "Android Standard APK (Direct Install)",
+        fileName: "MobiDock-Android-Standard-v0.6.0.apk",
+        platform: "Android 8.0+",
+        size: "8.58 MB",
+        url: "https://github.com/HasithaLWi/mobile-desk-port/releases/download/v0.6.0/MobiDock-Android-Standard-v0.6.0.apk",
+        recommended: true,
+      },
+      {
+        label: "Android Full APK (ADB Install)",
+        fileName: "MobiDock-Android-Full-v0.6.0.apk",
+        platform: "Android 8.0+ (Full Edition)",
+        size: "8.60 MB",
+        url: "https://github.com/HasithaLWi/mobile-desk-port/releases/download/v0.6.0/MobiDock-Android-Full-v0.6.0.apk",
+      },
+    ],
+    usage: {
+      steps: [
+        "For direct installation on your phone, download MobiDock-Android-Standard-v0.6.0.apk (excludes Notification Access to stay Play-Protect-friendly).",
+        "If you want Notification Mirroring and full Screen Control (Full Edition), install via ADB: adb install MobiDock-Android-Full-v0.6.0.apk.",
+        "Open MobiDock on Android and ensure MobiDock Desktop is running on your Windows PC over the same Wi-Fi network or USB debugging cable.",
+        "Approve the connection using Android BiometricPrompt, then toggle MediaProjection screen share, Touchpad, Camera/Audio, or File Transfer.",
+      ],
+      notes: [
+        "Shares the HasithaLWi/mobile-desk-port monorepo with MobiDock Desktop (`android/core-protocol` & `android/app`).",
+        "Minimum Android SDK 26 (Android 8.0), compiled against SDK 35 with Standard & Full Gradle product flavors.",
+      ],
+    },
+    featured: true,
+    published: true,
+    thumbnail: {
+      title: "MobiDock Android App (v0.6.0)",
+      caption: "Jetpack Compose companion with Standard & Full APKs, MediaProjection, Touchpad & Biometrics.",
+      placeholderVariant: "mobile",
+      highlights: ["Kotlin + Compose", "Standard & Full APKs", "MediaProjection + Biometric"],
+    },
+    screenshots: [
+      {
+        title: "Device Pairing & Biometric Confirmation",
+        caption: "High-contrast light-default Compose interface with BiometricPrompt security approval.",
+        placeholderVariant: "mobile",
+        highlights: ["BiometricPrompt", "mDNS & USB ADB"],
+      },
+      {
+        title: "Touchpad, MediaProjection & File Bridge",
+        caption: "One-tap screen sharing, wireless trackpad mode, Camera2/audio hooks, and sensor streaming.",
+        placeholderVariant: "mobile",
+        highlights: ["One-Tap Mirror", "Touchpad Mode"],
+      },
+    ],
+    videos: [
+      {
+        title: "MobiDock Android Companion Walkthrough",
+        caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
+        duration: "02:30",
+      },
+    ],
+    caseStudy: {
+      overview:
+        "The Android half of MobiDock (DeskBridge v0.6.0) pairs a pure-Kotlin JVM protocol/crypto module (`android/core-protocol`) with a modern Jetpack Compose companion app (`android/app`) and an ADB shell agent for low-latency phone-to-PC integration.",
+      challenge:
+        "Sideloaded Android apps requesting notification listener or remote screen control permissions can trigger Google Play Protect warnings during direct APK installation.",
+      solution:
+        "Configured two Gradle product flavors (`standard` and `full`): the **Standard** APK omits Notification Access for smooth direct phone installs, while the **Full** APK enables full Notification Mirroring & Screen Control via `adb install`, sharing one Protobuf & P-256 ECDH core.",
+      architecture:
+        "Two-module Gradle setup (`:core-protocol` pure-Kotlin testable on JDK 21 + `:app` Jetpack Compose using `Camera2`, `AudioRecord`, `SensorManager`, `BiometricPrompt`, and `NotificationListenerService`).",
+      keyFeatures: [
+        "Play-Protect-friendly `Standard` and full-capability `Full` APK build flavors",
+        "One-tap `MediaProjection` screen sharing, wireless touchpad UI, and bidirectional clipboard/file sync",
+        "Pure-Kotlin `:core-protocol` binary envelope & AES-256-GCM crypto matching Rust desktop crates byte-for-byte",
+        "BiometricPrompt pairing approval so remote desktop access always stays user-authorized",
+      ],
+      outcomes: [
+        "Shipped v0.6.0 dual-flavor Android APKs (~8.6 MB) alongside the Windows desktop suite",
+        "Enabled JDK 21 unit testing of binary protocol and session crypto without an emulator",
+      ],
+    },
+  },
+  {
+    id: "p-floatdeck",
+    slug: "floatdeck",
+    title: "FloatDeck",
+    category: "Desktop",
+    categoryLabel: "Floating Workspace & Window Manager",
+    projectType: "Systems Software",
+    year: "2026",
+    role: "Rust & Desktop Systems Engineer",
+    shortDescription:
+      "Lightweight floating multitasking workspace, hybrid app launcher, top-priority Win32 window manager, and per-window screenshot sticky-note tool built with Rust + Tauri v2.",
+    techStack: ["Rust", "Tauri", "TypeScript", "Vite", "Win32 API"],
+    contributions: [
+      "Rust + Win32 HWND Window Management",
+      "Crash-Recovery Journal & Maximized Guard",
+      "Win32 PrintWindow Per-Window Screenshots",
+      "Floating 64×64 Bubble & Global Hotkeys",
+    ],
+    repoLinks: [
+      { label: "GitHub Repo", url: "https://github.com/HasithaLWi/floatdeck" },
+    ],
+    releaseTag: "v0.2.2",
+    releaseUrl: "https://github.com/HasithaLWi/floatdeck/releases/tag/v0.2.2",
+    downloads: [
+      {
+        label: "FloatDeck Windows Installer",
+        fileName: "FloatDeck_0.2.2_x64-setup.exe",
+        platform: "Windows x64",
+        size: "1.29 MB",
+        url: "https://github.com/HasithaLWi/floatdeck/releases/download/v0.2.2/FloatDeck_0.2.2_x64-setup.exe",
+        recommended: true,
+      },
+    ],
+    usage: {
+      steps: [
+        "Download and run FloatDeck_0.2.2_x64-setup.exe (1.29 MB NSIS installer for Windows 10/11).",
+        "Drag the always-on-top 64×64 bubble anywhere on screen and click it (or press Alt+Shift+Space) to open Active, Launch, and Shots.",
+        "Pin running windows, launch built-in Scratchpad / Focus Timer mini-apps, or capture individual windows via PrintWindow and pin screenshots as floating sticky notes.",
+        "Use the tray menu or × button to quit cleanly — FloatDeck automatically restores all managed windows to Normal priority.",
+      ],
+      shortcuts: [
+        { keys: "Alt + Shift + Space", action: "Expand or collapse FloatDeck HUD" },
+        { keys: "Alt + Shift + S", action: "Capture screenshot of top visible managed window" },
+        { keys: "Alt + Shift + R", action: "Reset All (un-pin, un-hide, restore opacity)" },
+      ],
+      notes: [
+        "Writes PID-verified handles to %APPDATA%\\com.zentynova.floatdeck\\active_overrides.json for automatic crash recovery.",
+      ],
+    },
+    featured: true,
+    published: true,
+    thumbnail: {
+      title: "FloatDeck v0.2.2 Workspace",
+      caption: "Always-on-top 64×64 floating bubble expanding into Active, Launch, and Shots HUD.",
+      placeholderVariant: "terminal",
+      highlights: ["Rust + Tauri v2", "Win32 PrintWindow", "Crash-Safe Journal"],
+    },
+    screenshots: [
+      {
+        title: "Expandable Multitasking HUD & Launcher",
+        caption: "Switch active window priorities, launch web/native tools, and manage Start Menu shortcuts.",
+        placeholderVariant: "dashboard",
+        highlights: ["Alt+Shift+Space", "Hybrid Launcher"],
+      },
+      {
+        title: "Per-Window Screenshots & Sticky Pins",
+        caption: "Capture individual HWNDs via PrintWindow cropped to DWM bounds and pin as sticky notes.",
+        placeholderVariant: "terminal",
+        highlights: ["Alt+Shift+S", "Sticky Captures"],
+      },
+    ],
+    videos: [
+      {
+        title: "FloatDeck Window Manager & Sticky Shots Demo",
+        caption: "Add demo recording in /public/videos/ and configure url in src/lib/data.ts.",
+        duration: "02:15",
+      },
+    ],
+    caseStudy: {
+      overview:
+        "FloatDeck (v0.2.2) is a compact Windows productivity overlay built with Rust and Tauri v2 — starting as a draggable 64×64 floating bubble that expands on click or `Alt+Shift+Space` into Active windows, Hybrid App Launcher, and Screenshot management.",
+      challenge:
+        "Always-on-top window utilities often leave system windows stuck topmost after crashes, hijack maximized screens, or fail to capture clean non-occluded window screenshots.",
+      solution:
+        "Built a PID-verified crash-recovery journal (`active_overrides.json`) that automatically restores `HWND_NOTOPMOST` states on restart/quit, a maximized-window unmaximize guard, and native Win32 `PrintWindow` capture cropped cleanly to `DWMWA_EXTENDED_FRAME_BOUNDS`.",
+      architecture:
+        "Tauri v2 shell (`tray-icon`, `global-shortcut`, `single-instance`) backed by native `windows` crate Win32/DWM/GDI integrations and a lightweight Vite + TypeScript frontend.",
+      keyFeatures: [
+        "Safe quit & automatic crash recovery resetting modified window flags and opacity",
+        "Normal-by-default tracking with maximized window snap-to-floating guard",
+        "Hybrid launcher supporting built-in Scratchpad/Focus Timer, isolated webviews, and native apps",
+        "Per-window Win32 screenshot capture with floating sticky-note WebView2 pins & GitHub Actions NSIS releases",
+      ],
+      outcomes: [
+        "Zero orphaned topmost windows even after abrupt process termination",
+        "Automated Windows NSIS installer builds via GitHub Actions",
+      ],
+    },
+  },
+  {
+    id: "p-ovriax-pos",
+    slug: "ovriax-pos",
+    title: "Ovriax POS",
+    category: "Desktop",
+    categoryLabel: "Offline Retail Point-of-Sale & Billing",
+    projectType: "Desktop Software",
+    year: "2026",
+    role: "Full-Stack & Desktop Software Engineer",
+    shortDescription:
+      "Fast, offline-first Point-of-Sale and inventory software for retail shops — featuring barcode checkout, local tax and receipt printing, shift cash counts, and wireless phone scanning.",
+    techStack: [
+      "Rust",
+      "Tauri",
+      "Svelte 5",
+      "TypeScript",
+      "SQLite",
+      "ESC/POS",
+      "Ed25519",
+      "Win32 API",
+    ],
+    contributions: [
+      "Fast Offline Checkout & Billing Flow",
+      "Local SQLite Data & Auto Backups",
+      "Thermal Receipt & Cash Drawer Control",
+      "Wireless Phone Scanner (Scanqivo)",
+    ],
+    // Private repository: https://github.com/HasithaLWi/rust-pos
+    repoLinks: [],
+    sourceBadge: "Private Repo",
+    usage: {
+      steps: [
+        "Install the app on Windows 10/11, pick a folder for your store files, and finish the quick setup wizard with your store license key.",
+        "Start a cashier shift with F10, enter the opening cash drawer balance, and scan products right away using a barcode scanner or keyboard.",
+        "Pair the Scanqivo mobile app by scanning the QR code under Settings — turning any phone on your shop Wi-Fi into a wireless barcode scanner.",
+        "Close the shift with F10 using the built-in Sri Lankan Rupee note counter to print an end-of-day sales summary and save a clean automatic backup.",
+      ],
+      shortcuts: [
+        { keys: "F2 / F3", action: "Jump to barcode box / search items by name or code" },
+        { keys: "F4 / F5", action: "Hold current bill / bring back a held bill" },
+        { keys: "F6 / F8", action: "Change last item quantity / apply bill discount" },
+        { keys: "F9 / F10", action: "Collect payment & print receipt / shift & Z-Report" },
+      ],
+      notes: [
+        "Works completely without internet — bills, stock levels, and sales history stay stored safely on the shop PC.",
+        "Connects cleanly with the Scanqivo mobile app over local shop Wi-Fi for wireless scanning.",
+      ],
+    },
+    featured: true,
+    published: true,
+    thumbnail: {
+      title: "Ovriax POS Counter & Retail Suite",
+      caption: "Desktop retail billing app with fast barcode scanning, local backups, thermal receipts, and wireless phone pairing.",
+      placeholderVariant: "terminal",
+      highlights: ["Works Offline", "Thermal Receipts", "Phone Scanner"],
+    },
+    screenshots: [
+      {
+        title: "Keyboard-First Counter Checkout",
+        caption: "Scan barcodes quickly, put bills on hold between customers, apply discounts, and calculate LKR taxes automatically.",
+        placeholderVariant: "terminal",
+        highlights: ["F1–F10 Shortcuts", "Exact Tax Math"],
+      },
+      {
+        title: "Shift Reports & Phone QR Pairing",
+        caption: "Count drawer cash by note value, trigger automatic database backups, and link Scanqivo via QR code.",
+        placeholderVariant: "dashboard",
+        highlights: ["End-of-Day Report", "QR Phone Pairing"],
+      },
+    ],
+    videos: [
+      {
+        title: "Ovriax POS Counter Checkout & Hardware Tour",
+        caption: "Drop a local .mp4 demo into /public/videos/ and configure url in src/lib/data.ts.",
+        duration: "02:45",
+      },
+    ],
+    caseStudy: {
+      overview:
+        "Ovriax POS is an offline-first retail checkout and inventory application built with Rust, Tauri, Svelte 5, and SQLite. It is made for real shop counters that need fast startup, reliable local data storage without internet delays, and smooth support for barcode scanners and receipt printers.",
+      challenge:
+        "Busy checkout counters cannot afford slow web apps or internet outages holding up customer lines. Shop owners also need accurate bill totals without rounding mistakes, protection against tampering with past bills, and easy support for receipt printers and cash drawers.",
+      solution:
+        "Built a fast, lightweight Windows desktop app where a Rust backend safely handles billing, inventory, receipts, and backups on the local PC, while a clean interface lets cashiers complete sales with quick keyboard shortcuts — plus built-in local Wi-Fi support for wireless barcode scanning with a phone.",
+      architecture:
+        "Split into clean, modular Rust backend services (billing math, retail workflows, security, database storage, printer hardware, and phone bridge) powering a responsive Svelte & TypeScript desktop app backed by SQLite.",
+      keyFeatures: [
+        "Accurate bill totals and tax calculations built for Sri Lankan Rupees (VAT & SSCL), weighted items, and zero rounding errors",
+        "Complete shop toolkit: guided setup, product catalog with variants, stock tracking, held customer bills, returns, and Excel/CSV product imports",
+        "End-of-day shift closing with a built-in LKR cash note counter, printable daily summary (Z-Report), and automatic database backups",
+        "Built-in store security with protected staff PINs, role-based access, offline software activation, and tamper-evident activity logs",
+        "Works with standard 58mm and 80mm thermal receipt printers (USB, network, serial, or PDF fallback) plus automatic cash drawer opening",
+        "Pairs with the Scanqivo phone app via a quick QR code over shop Wi-Fi so staff can scan products wirelessly",
+      ],
+      outcomes: [
+        "Verified across automated math and UI checks to keep bill calculations accurate",
+        "Successfully paired with the Scanqivo mobile companion app for wireless barcode checkout on local Wi-Fi",
       ],
     },
   },
@@ -690,7 +1206,7 @@ export const projects: Project[] = [
         url: "https://github.com/HasithaLWi/modeling-for-vitality-health-network",
       },
     ],
-    featured: true,
+    featured: false,
     published: true,
     thumbnail: {
       title: "Vitality Health Clinical Risk Pipeline",
@@ -761,7 +1277,7 @@ export const projects: Project[] = [
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/cyber-circuit" },
     ],
-    featured: true,
+    featured: false,
     published: true,
     thumbnail: {
       title: "CyberCircuit Mobile Game",
@@ -806,70 +1322,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "p-rust-pos",
-    slug: "rust-pos",
-    title: "Rust POS",
-    category: "Desktop",
-    categoryLabel: "Systems Point-of-Sale Application",
-    projectType: "Systems Software",
-    year: "2026",
-    role: "Systems & Desktop Engineer",
-    shortDescription:
-      "High-performance offline-first Point-of-Sale and retail billing desktop system engineered in Rust for low-latency counter execution. (Editable stub — private repo.)",
-    techStack: ["Rust", "SQLite", "POS Systems", "Desktop"],
-    contributions: [
-      "Core Rust POS Billing Engine",
-      "Offline-First Local Persistence",
-      "Barcode & Receipt Workflow",
-      "Memory-Safe Transaction State",
-    ],
-    repoLinks: [
-      { label: "GitHub Repo", url: "https://github.com/HasithaLWi/rust-pos" },
-    ],
-    featured: false,
-    published: true,
-    isPlaceholderStub: true,
-    thumbnail: {
-      title: "Rust POS Counter Terminal",
-      caption: "Editable placeholder for private HasithaLWi/rust-pos — update summary & screenshots in src/lib/data.ts.",
-      placeholderVariant: "terminal",
-      highlights: ["Rust Systems", "Offline POS", "Editable Entry"],
-    },
-    screenshots: [
-      {
-        title: "POS Checkout & Stock View (Placeholder)",
-        caption: "Drop actual Rust POS screenshots into /public/images/projects/ and update src/lib/data.ts.",
-        placeholderVariant: "terminal",
-        highlights: ["Fast Checkout", "Local Ledger"],
-      },
-    ],
-    videos: [
-      {
-        title: "Rust POS Counter Billing Demo",
-        caption: "Video slot ready in src/lib/data.ts.",
-        duration: "02:00",
-      },
-    ],
-    caseStudy: {
-      overview:
-        "Rust POS is a native retail Point-of-Sale application built in Rust to guarantee predictable low-latency checkout performance and rock-solid memory safety on store counter hardware.",
-      challenge:
-        "Counter retail environments suffer when sluggish web-wrapped tools lag during barcode scanning or fail during unstable internet connectivity.",
-      solution:
-        "Engineered an offline-first Rust desktop workflow designed around fast keyboard/scanner input, deterministic transaction handling, and compact local deployment. (Placeholder copy — update with exact crate/UI details in src/lib/data.ts.)",
-      architecture:
-        "Compiled Rust binary architecture separating local transactional persistence from fast counter checkout UI.",
-      keyFeatures: [
-        "Fast offline-ready retail checkout and item lookup",
-        "Memory-safe Rust transactional state handling",
-        "Low hardware footprint suitable for dedicated POS terminals",
-      ],
-      outcomes: [
-        "Pre-configured in src/lib/data.ts ready for private repo screenshots and exact crate details",
-      ],
-    },
-  },
-  {
     id: "p-lecture-doc-generator",
     slug: "lecture-doc-generator",
     title: "Lecture Document Generator",
@@ -896,6 +1348,25 @@ export const projects: Project[] = [
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/lecture-doc-generator" },
     ],
+    releaseTag: "v2.1.0",
+    releaseUrl: "https://github.com/HasithaLWi/lecture-doc-generator/releases/tag/v2.1.0",
+    downloads: [
+      {
+        label: "Windows Desktop Studio",
+        fileName: "LectureDocGenerator.exe",
+        platform: "Windows 10 / 11",
+        size: "58.16 MB",
+        url: "https://github.com/HasithaLWi/lecture-doc-generator/releases/download/v2.1.0/LectureDocGenerator.exe",
+        recommended: true,
+      },
+    ],
+    usage: {
+      steps: [
+        "Download LectureDocGenerator.exe (58.16 MB standalone executable — no Python installation needed) and double-click to launch.",
+        "Open the Settings & API tab, paste your Google Gemini API Key, and click Save Settings to .env.",
+        "Switch to the Process Queue tab, click Add PDF Files (1 to 5 lecture slide decks), and click Start Generation to produce structured .docx study guides.",
+      ],
+    },
     featured: false,
     published: true,
     thumbnail: {
@@ -961,6 +1432,56 @@ export const projects: Project[] = [
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/video-formatter" },
     ],
+    releaseTag: "v0.1.0",
+    releaseUrl: "https://github.com/HasithaLWi/video-formatter/releases/tag/v0.1.0",
+    downloads: [
+      {
+        label: "Windows Setup Installer",
+        fileName: "PureClip-Setup-0.1.0.exe",
+        platform: "Windows x64",
+        size: "131.87 MB",
+        url: "https://github.com/HasithaLWi/video-formatter/releases/download/v0.1.0/PureClip-Setup-0.1.0.exe",
+        recommended: true,
+      },
+      {
+        label: "Windows Portable (.exe)",
+        fileName: "PureClip-Portable-0.1.0.exe",
+        platform: "Windows Portable",
+        size: "131.43 MB",
+        url: "https://github.com/HasithaLWi/video-formatter/releases/download/v0.1.0/PureClip-Portable-0.1.0.exe",
+      },
+      {
+        label: "macOS Apple Silicon (.dmg)",
+        fileName: "PureClip-0.1.0-arm64.dmg",
+        platform: "macOS arm64",
+        size: "151.47 MB",
+        url: "https://github.com/HasithaLWi/video-formatter/releases/download/v0.1.0/PureClip-0.1.0-arm64.dmg",
+      },
+      {
+        label: "Linux AppImage",
+        fileName: "PureClip-0.1.0.AppImage",
+        platform: "Linux x64",
+        size: "154.10 MB",
+        url: "https://github.com/HasithaLWi/video-formatter/releases/download/v0.1.0/PureClip-0.1.0.AppImage",
+      },
+      {
+        label: "Linux Debian (.deb)",
+        fileName: "pureclip_0.1.0_amd64.deb",
+        platform: "Ubuntu / Debian",
+        size: "143.77 MB",
+        url: "https://github.com/HasithaLWi/video-formatter/releases/download/v0.1.0/pureclip_0.1.0_amd64.deb",
+      },
+    ],
+    usage: {
+      steps: [
+        "Download PureClip-Setup-0.1.0.exe (or PureClip-Portable-0.1.0.exe for USB / zero-install use, or .dmg/.AppImage/.deb for macOS/Linux).",
+        "Drop video files onto the Electron workspace to preview with DirectX/DXVA2 GPU decoding and select MP4/WebM/MKV/GIF or audio extraction presets.",
+        "Run conversion — FFmpeg 7.1 is bundled automatically, stripping GPS/device metadata by default and moving the moov atom for instant web playback.",
+      ],
+      notes: [
+        "FFmpeg 7.1 is bundled inside the installer — no external PATH configuration required.",
+      ],
+    },
     featured: false,
     published: true,
     thumbnail: {
@@ -1025,6 +1546,35 @@ export const projects: Project[] = [
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/img-cmp-python" },
     ],
+    releaseTag: "v0.1.4.0",
+    releaseUrl: "https://github.com/HasithaLWi/img-cmp-python/releases/tag/v0.1.4.0",
+    downloads: [
+      {
+        label: "Windows x64 Portable (PyInstaller)",
+        fileName: "PixelScan_v0.1.2.0_Windows_x64.zip",
+        platform: "Windows 10 / 11",
+        size: "20.66 MB",
+        url: "https://github.com/HasithaLWi/img-cmp-python/releases/download/v0.1.4.0/PixelScan_v0.1.2.0_Windows_x64.zip",
+        recommended: true,
+      },
+      {
+        label: "Windows x64 Native C (Nuitka)",
+        fileName: "PixelScan_Nuitka_v0.1.2.0_Windows_x64.zip",
+        platform: "Windows 10 / 11",
+        size: "20.24 MB",
+        url: "https://github.com/HasithaLWi/img-cmp-python/releases/download/v0.1.4.0/PixelScan_Nuitka_v0.1.2.0_Windows_x64.zip",
+      },
+    ],
+    usage: {
+      steps: [
+        "Download either Windows ZIP archive (no Python installation required).",
+        "Right-click the downloaded ZIP file and click Extract All.",
+        "Double-click PixelScan.exe to open the CustomTkinter studio and switch between Direct File Formatter (WebP/JPEG/PNG) or the 8 `.icomp` compression engines & lossless verifier.",
+      ],
+      notes: [
+        "If Windows SmartScreen displays a prompt on first launch, choose More info -> Run anyway.",
+      ],
+    },
     featured: false,
     published: true,
     thumbnail: {
@@ -1088,6 +1638,29 @@ export const projects: Project[] = [
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/duel-subtitle-player" },
     ],
+    releaseTag: "v1.0",
+    releaseUrl: "https://github.com/HasithaLWi/duel-subtitle-player/releases/tag/v1.0",
+    downloads: [
+      {
+        label: "Chrome Extension ZIP",
+        fileName: "duel-subtitle-player-extension.zip",
+        platform: "Chrome / Edge / Brave",
+        size: "0.28 MB",
+        url: "https://github.com/HasithaLWi/duel-subtitle-player/releases/download/v1.0/duel-subtitle-player-extension.zip",
+        recommended: true,
+      },
+    ],
+    usage: {
+      steps: [
+        "Download and extract duel-subtitle-player-extension.zip to a folder on your computer.",
+        "Open Chrome, Edge, or Brave, navigate to chrome://extensions, and enable Developer mode in the top-right corner.",
+        "Click Load unpacked and select the extracted folder.",
+        "Open any streaming video, click the SubDual toolbar icon, or press Alt+S to open the Side Panel and load dual .srt / .vtt tracks.",
+      ],
+      shortcuts: [
+        { keys: "Alt + S", action: "Open full SubDual Side Panel controls" },
+      ],
+    },
     featured: false,
     published: true,
     thumbnail: {
@@ -1222,7 +1795,8 @@ export const skillsList: Skill[] = [
   { name: "Java", category: "languages", isShowProjectCount: true },
   { name: "Python", category: "languages", isShowProjectCount: true },
   { name: "Rust", category: "languages", isShowProjectCount: true },
-  { name: "C#", category: "languages", isShowProjectCount: false },
+  { name: "Kotlin", category: "languages", isShowProjectCount: true },
+  // { name: "C#", category: "languages", isShowProjectCount: false },
 
   // Web & Mobile
   { name: "React", category: "web-mobile", isShowProjectCount: true },
@@ -1230,6 +1804,7 @@ export const skillsList: Skill[] = [
   { name: "React Native", category: "web-mobile", isShowProjectCount: true },
   { name: "Expo", category: "web-mobile", isShowProjectCount: true },
   { name: "Vite", category: "web-mobile", isShowProjectCount: true },
+  { name: "Svelte 5", category: "web-mobile", isShowProjectCount: true },
   { name: "Tailwind CSS", category: "web-mobile", isShowProjectCount: true },
   { name: "GSAP", category: "web-mobile", isShowProjectCount: true },
 
@@ -1239,6 +1814,7 @@ export const skillsList: Skill[] = [
   { name: "Spring Boot", category: "backend-data", isShowProjectCount: true },
   { name: "Hibernate ORM", category: "backend-data", isShowProjectCount: true },
   { name: "MySQL", category: "backend-data", isShowProjectCount: true },
+  { name: "SQLite", category: "backend-data", isShowProjectCount: true },
   { name: "PostgreSQL", category: "backend-data", isShowProjectCount: false },
   { name: "MongoDB", category: "backend-data", isShowProjectCount: true },
   { name: "Firebase", category: "backend-data", isShowProjectCount: true },
@@ -1246,6 +1822,7 @@ export const skillsList: Skill[] = [
 
   // Desktop, Systems & AI
   { name: "JavaFX", category: "desktop-ai", isShowProjectCount: true },
+  { name: "Tauri", category: "desktop-ai", isShowProjectCount: true },
   { name: "Electron", category: "desktop-ai", isShowProjectCount: true },
   { name: "FFmpeg", category: "desktop-ai", isShowProjectCount: true },
   { name: "Jupyter & Pandas", category: "desktop-ai", isShowProjectCount: true },

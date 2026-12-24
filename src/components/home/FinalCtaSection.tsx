@@ -8,7 +8,7 @@ export function FinalCtaSection() {
   return (
     <section
       id="contact-cta"
-      className="relative overflow-hidden bg-[#050505] py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-[#050505] py-16 text-white sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"

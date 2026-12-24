@@ -70,22 +70,22 @@ export function EditorialHero() {
       />
 
       {/* Main 12-Column Split Composition */}
-      <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8 lg:pt-28 lg:pb-16">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pt-24 pb-20 sm:px-6 sm:pt-28 sm:pb-24 lg:px-8 lg:pt-28 lg:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Positioning, H1, Subtle Role Switcher, Bio & Actions */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {/* Interactive Status Pill (z-30) */}
-            <div className="relative z-30 inline-flex items-center gap-2.5 rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-3.5 py-1.5 text-xs font-medium text-[#09090B]">
-              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+            <div className="relative z-30 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-3 py-1.5 text-[11px] font-medium text-[#09090B] sm:gap-2.5 sm:px-3.5 sm:text-xs">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" />
               <span>{developer.statusText}</span>
-              <span className="text-[#52525B]">·</span>
-              <span className="font-mono text-[11px] text-[#52525B]">
+              <span className="text-[#52525B]" aria-hidden="true">·</span>
+              <span className="font-mono text-[10px] text-[#52525B] sm:text-[11px]">
                 {developer.location}
               </span>
             </div>
 
             {/* Display Name (z-10 so WebGL blueprint outline overlays smoothly) */}
-            <h1 className="relative z-10 mt-6 font-heading text-[clamp(2.85rem,6vw,4.9rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-[#09090B] select-none">
+            <h1 className="relative z-10 mt-5 font-heading text-[clamp(2.25rem,7.2vw,4.9rem)] leading-[1.03] font-extrabold tracking-[-0.03em] text-[#09090B] select-none sm:mt-6">
               <span ref={firstNameRef} className="block">
                 {developer.firstName}
               </span>
@@ -97,12 +97,12 @@ export function EditorialHero() {
             {/* Subtle Role Switcher */}
             <div
               ref={roleRef}
-              className="relative z-10 mt-5 flex min-h-[28px] items-center gap-2.5"
+              className="relative z-10 mt-4 flex min-h-[28px] items-start gap-2 sm:mt-5 sm:items-center sm:gap-2.5"
             >
-              <span className="font-mono text-xs font-semibold text-[#059669]">
+              <span className="font-mono text-xs font-semibold text-[#059669] sm:text-sm">
                 &gt;
               </span>
-              <div ref={roleTextRef} className="overflow-hidden">
+              <div ref={roleTextRef} className="min-w-0 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={activeRole}
@@ -110,7 +110,7 @@ export function EditorialHero() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="inline-block font-mono text-sm font-semibold tracking-wide text-[#09090B] uppercase sm:text-[15px]"
+                    className="inline-block font-mono text-xs font-semibold tracking-wide text-[#09090B] uppercase sm:text-[15px]"
                   >
                     {activeRole}
                   </motion.span>
@@ -121,16 +121,16 @@ export function EditorialHero() {
             {/* Concise Engineering Summary */}
             <p
               ref={bioRef}
-              className="relative z-10 mt-5 max-w-xl text-base leading-relaxed text-[#52525B] sm:text-lg"
+              className="relative z-10 mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:mt-5 sm:text-lg"
             >
               {developer.bio}
             </p>
 
             {/* Primary & Secondary CTAs + Social Strip (z-30 always clickable) */}
-            <div className="relative z-30 mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="relative z-30 mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
               <Link
                 href={heroConfig.primaryCta.href}
-                className="inline-flex items-center gap-2 rounded-full border border-[#09090B] bg-[#09090B] px-6 py-3 text-sm font-semibold text-white transition hover:border-[#059669] hover:bg-[#059669]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#09090B] bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#059669] hover:bg-[#059669] sm:px-6 sm:py-3"
               >
                 <span>{heroConfig.primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -138,18 +138,18 @@ export function EditorialHero() {
 
               <Link
                 href={heroConfig.secondaryCta.href}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-6 py-3 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-5 py-2.5 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7] sm:px-6 sm:py-3"
               >
                 <span>{heroConfig.secondaryCta.label}</span>
               </Link>
 
-              <div className="flex items-center gap-2 pl-1">
+              <div className="flex items-center gap-2 sm:pl-1">
                 <a
                   href={developer.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7] sm:h-10 sm:w-10"
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
@@ -158,14 +158,14 @@ export function EditorialHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7] sm:h-10 sm:w-10"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${developer.email}`}
                   aria-label="Email"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#09090B] transition hover:border-[#09090B] hover:bg-[#F6F6F7] sm:h-10 sm:w-10"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -180,10 +180,10 @@ export function EditorialHero() {
           </div>
 
           {/* Right Column: Grounded Architectural Portrait Stage */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div
               ref={portraitBoxRef}
-              className="relative z-10 mx-auto flex h-[410px] w-full max-w-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] sm:h-[470px] lg:ml-auto lg:h-[510px]"
+              className="relative z-10 mx-auto flex h-[340px] w-full max-w-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] min-[380px]:h-[380px] sm:h-[460px] sm:max-w-[420px] lg:ml-auto lg:h-[510px]"
             >
               {/* Soft Studio Radial Backdrop */}
               <div
@@ -196,11 +196,11 @@ export function EditorialHero() {
               />
 
               {/* Frame Top Metadata Bar */}
-              <div className="relative z-10 flex items-center justify-between gap-2 border-b border-[#E4E4E7]/80 bg-white/70 px-4 py-3 backdrop-blur-sm">
-                <span className="shrink-0 font-mono text-[11px] font-semibold tracking-wider text-[#059669]">
+              <div className="relative z-10 flex items-center justify-between gap-2 border-b border-[#E4E4E7]/80 bg-white/70 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3">
+                <span className="shrink-0 font-mono text-[10px] font-semibold tracking-wider text-[#059669] sm:text-[11px]">
                   {heroConfig.frameCode}
                 </span>
-                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-[#52525B] uppercase">
+                <span className="truncate font-mono text-[8.5px] tracking-[0.04em] text-[#52525B] uppercase sm:text-[9.5px] sm:tracking-[0.08em]">
                   {heroConfig.frameLabel}
                 </span>
               </div>
@@ -212,7 +212,7 @@ export function EditorialHero() {
                   alt={developer.name}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 90vw, 420px"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 420px, 420px"
                   className="object-contain object-bottom px-3 pt-2 select-none"
                 />
               </div>

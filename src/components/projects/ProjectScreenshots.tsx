@@ -69,7 +69,7 @@ export function ProjectScreenshots({
                   showPlaceholderBadge={!shot.imagePath}
                   className="transition duration-300 group-hover:scale-[1.01]"
                 />
-                <span className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white opacity-0 transition group-hover:opacity-100">
+                <span className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white opacity-90 transition lg:opacity-0 lg:group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </button>
@@ -95,7 +95,7 @@ export function ProjectScreenshots({
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative w-full max-w-5xl rounded-2xl border border-white/15 bg-[#0A0A0C] p-4 sm:p-6"
+            className="relative max-h-[90dvh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0A0A0C] p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
@@ -121,7 +121,7 @@ export function ProjectScreenshots({
             <MediaFrame
               media={activeShot}
               showPlaceholderBadge={!activeShot.imagePath}
-              className="min-h-[340px] sm:min-h-[460px]"
+              className="min-h-[220px] sm:min-h-[420px]"
             />
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

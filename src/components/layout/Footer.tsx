@@ -8,7 +8,7 @@ import { formatCopyrightYear } from "@/lib/utils";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#050505] text-zinc-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Summary */}
           <div className="lg:col-span-5">

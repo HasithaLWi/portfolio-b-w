@@ -37,7 +37,7 @@ export function ProjectsShowcase() {
   return (
     <section
       id="projects"
-      className="border-b border-[#E4E4E7] bg-white py-20 text-[#09090B] sm:py-24"
+      className="border-b border-[#E4E4E7] bg-white py-16 text-[#09090B] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -55,9 +55,9 @@ export function ProjectsShowcase() {
 
           <Link
             href="/projects"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-5 py-2.5 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-white"
+            className="inline-flex min-h-[44px] shrink-0 self-start items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F6F6F7] px-5 py-2.5 text-sm font-semibold text-[#09090B] transition hover:border-[#09090B] hover:bg-white md:self-auto"
           >
-            <span>{sectionContent.projects.viewAllLabel}</span>
+            <span>View All {allPublished.length} Projects</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -72,13 +72,13 @@ export function ProjectsShowcase() {
                 type="button"
                 onClick={() => setActiveFilter(tab)}
                 className={cn(
-                  "cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold tracking-wide transition",
+                  "min-h-[38px] cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold whitespace-nowrap tracking-wide transition",
                   isActive
                     ? "bg-[#09090B] text-white"
                     : "border border-[#E4E4E7] bg-[#F6F6F7] text-[#52525B] hover:border-[#09090B]/40 hover:text-[#09090B]"
                 )}
               >
-                {tab === "Featured" ? "Featured (6)" : tab}
+                {tab === "Featured" ? `Featured (${featured.length})` : tab}
               </button>
             );
           })}

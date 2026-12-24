@@ -167,7 +167,7 @@ export function ContactForm({
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name"
             required
-            className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-base text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -185,7 +185,7 @@ export function ContactForm({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             required
-            className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-base text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none sm:text-sm"
           />
         </div>
       </div>
@@ -201,7 +201,7 @@ export function ContactForm({
           id="contact-topic"
           value={inquiryType}
           onChange={(e) => setInquiryType(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
+          className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-base text-[#09090B] focus:border-[#09090B] focus:outline-none sm:text-sm"
         >
           {inquiryTypes.map((option) => (
             <option key={option} value={option}>
@@ -225,13 +225,13 @@ export function ContactForm({
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell me about what you're building, timeline, role, or technical goals..."
           required
-          className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none"
+          className="mt-2 w-full rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-base text-[#09090B] placeholder:text-zinc-400 focus:border-[#09090B] focus:outline-none sm:text-sm"
         />
       </div>
 
       <button
         type="submit"
-        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#09090B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#059669] sm:w-auto"
+        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#09090B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#059669] sm:w-auto"
       >
         <span>Prepare Message</span>
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

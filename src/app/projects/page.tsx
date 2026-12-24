@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="COMPLETE PORTFOLIO"
         title="Software engineered across web, mobile, desktop, and AI."
-        description="All 12 projects spanning my GitHub repositories — paired frontend/backend architectures, standalone desktop systems, mobile apps, and clinical data pipelines."
+        description={`All ${allProjects.length} projects spanning my GitHub repositories — paired frontend/backend architectures, standalone desktop systems, mobile apps, and clinical data pipelines.`}
         breadcrumbs={[{ label: "Projects" }]}
       />
 

@@ -54,7 +54,7 @@ export function ProjectDirectory({ projects }: ProjectDirectoryProps) {
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  "cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold transition",
+                  "min-h-[38px] cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold whitespace-nowrap transition",
                   active
                     ? "bg-[#09090B] text-white"
                     : "border border-[#E4E4E7] bg-[#F6F6F7] text-[#52525B] hover:border-[#09090B]/40 hover:text-[#09090B]"
@@ -77,7 +77,7 @@ export function ProjectDirectory({ projects }: ProjectDirectoryProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by title or stack..."
             aria-label="Filter projects"
-            className="w-full rounded-full border border-[#E4E4E7] bg-[#F6F6F7] py-2.5 pr-4 pl-10 text-sm text-[#09090B] placeholder:text-[#52525B] focus:border-[#09090B] focus:bg-white focus:outline-none"
+            className="w-full rounded-full border border-[#E4E4E7] bg-[#F6F6F7] py-2.5 pr-4 pl-10 text-base text-[#09090B] placeholder:text-[#52525B] focus:border-[#09090B] focus:bg-white focus:outline-none sm:text-sm"
           />
         </div>
       </div>

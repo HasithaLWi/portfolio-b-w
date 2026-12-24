@@ -706,7 +706,7 @@ export function HeroRevealCanvas({
       );
       drawOutlineSpan(tRefs.lastNameRef.current, t.lastName, accentHex);
 
-      // 4. Role Switcher Blueprint Line (exact DOM x/y alignment)
+      // 4. Role Switcher Blueprint Line (exact DOM x/y + multi-line alignment)
       if (tRefs.roleRef.current) {
         ctx.save();
         resetTypography(ctx);
@@ -728,16 +728,27 @@ export function HeroRevealCanvas({
         }
 
         ctx.fillStyle = accentHex;
+        const chevron = tRefs.roleRef.current.querySelector("span");
+        const chevronRect = chevron?.getBoundingClientRect() ?? rowRect;
         ctx.fillText(
           ">",
-          rowRect.left - secRect.left,
-          rowRect.top - secRect.top + rowRect.height * 0.5
+          chevronRect.left - secRect.left,
+          chevronRect.top - secRect.top + chevronRect.height * 0.5
         );
-        ctx.fillText(
-          t.activeRole.toUpperCase(),
-          textRect.left - secRect.left,
-          textRect.top - secRect.top + textRect.height * 0.5
-        );
+
+        const roleLines = textSpan ? extractDomLines(textSpan, secRect) : [];
+        if (roleLines.length > 0) {
+          for (const line of roleLines) {
+            ctx.fillText(line.text.toUpperCase(), line.x, line.y);
+          }
+        } else {
+          ctx.fillText(
+            t.activeRole.toUpperCase(),
+            textRect.left - secRect.left,
+            textRect.top - secRect.top + textRect.height * 0.5,
+            Math.max(120, textRect.width)
+          );
+        }
         ctx.restore();
       }
 
@@ -835,13 +846,14 @@ export function HeroRevealCanvas({
           .getPropertyValue("--font-jetbrains")
           .trim() || "monospace";
 
-        ctx.font = `600 11px ${monoFont}, monospace`;
+        const labelSize = pw < 380 ? 8.5 : 9.5;
+        ctx.font = `600 10.5px ${monoFont}, monospace`;
         ctx.fillStyle = accentHex;
-        ctx.fillText(t.frameCode, px + 16, py + 23);
+        ctx.fillText(t.frameCode, px + 14, py + 23);
         ctx.textAlign = "right";
-        ctx.font = `500 10px ${monoFont}, monospace`;
+        ctx.font = `500 ${labelSize}px ${monoFont}, monospace`;
         ctx.fillStyle = "rgba(161, 161, 170, 0.85)";
-        ctx.fillText(t.frameLabel, px + pw - 16, py + 23);
+        ctx.fillText(t.frameLabel, px + pw - 14, py + 23, Math.max(80, pw - 96));
 
         const bLen = 14;
         ctx.strokeStyle = accentHex;
@@ -986,67 +998,7 @@ export function HeroRevealCanvas({
     let isFirstMove = true;
     let strokeDistance = 0;
     let lastMoveTime = 0;
-
-    const scratch = (clientX: number, clientY: number) => {
-      const now = performance.now();
-      if (now - lastMoveTime > 250) {
-        isFirstMove = true;
-        strokeDistance = 0;
-      }
-      lastMoveTime = now;
-
-      const rect = section.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const normX = (clientX - rect.left) / rect.width;
-      const normY = 1.0 - (clientY - rect.top) / rect.height;
-
-      if (!isFirstMove) {
-        const dx = normX - prevX;
-        const dy = normY - prevY;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist > 0.0005) {
-          const taperScale = Math.min(1.0, (strokeDistance + dist) / 0.045);
-          const displace = dist * 0.14;
-          drawLightning(
-            prevX,
-            prevY,
-            normX,
-            normY,
-            displace,
-            { splat },
-            taperScale,
-            dx,
-            dy
-          );
-          strokeDistance += dist;
-        }
-      } else {
-        splat(normX, normY, 0.85, 0.0, 0.0, 0.00038, false);
-        strokeDistance = 0;
-      }
-
-      prevX = normX;
-      prevY = normY;
-      isFirstMove = false;
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      scratch(e.clientX, e.clientY);
-    };
-    const onPointerLeave = () => {
-      isFirstMove = true;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        scratch(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    };
-
-    section.addEventListener("pointermove", onPointerMove);
-    section.addEventListener("pointerleave", onPointerLeave);
-    section.addEventListener("touchmove", onTouchMove, { passive: true });
+    let lastActivityTime = 0;
 
     const accentRgb = hexToRgb(accentHex);
     let rafId = 0;
@@ -1055,8 +1007,22 @@ export function HeroRevealCanvas({
     let lastFrameTime = startTime;
 
     const step = () => {
-      if (!isHeroVisible || contextLost) return;
+      if (!isHeroVisible || contextLost) {
+        rafId = 0;
+        return;
+      }
       const now = performance.now();
+
+      // Auto-sleep simulation once strokes fade out to save GPU/battery when idle
+      if (now - lastActivityTime > 7500) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
       const time = (now - startTime) * 0.001;
@@ -1096,15 +1062,82 @@ export function HeroRevealCanvas({
       rafId = requestAnimationFrame(step);
     };
 
+    const wakeLoop = () => {
+      if (rafId === 0 && isHeroVisible && !contextLost) {
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const scratch = (clientX: number, clientY: number) => {
+      const now = performance.now();
+      if (now - lastMoveTime > 250) {
+        isFirstMove = true;
+        strokeDistance = 0;
+      }
+      lastMoveTime = now;
+      lastActivityTime = now;
+      wakeLoop();
+
+      const rect = section.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const normX = (clientX - rect.left) / rect.width;
+      const normY = 1.0 - (clientY - rect.top) / rect.height;
+
+      if (!isFirstMove) {
+        const dx = normX - prevX;
+        const dy = normY - prevY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 0.0005) {
+          const taperScale = Math.min(1.0, (strokeDistance + dist) / 0.045);
+          const displace = dist * 0.14;
+          drawLightning(
+            prevX,
+            prevY,
+            normX,
+            normY,
+            displace,
+            { splat },
+            taperScale,
+            dx,
+            dy
+          );
+          strokeDistance += dist;
+        }
+      } else {
+        splat(normX, normY, 0.85, 0.0, 0.0, 0.00038, false);
+        strokeDistance = 0;
+      }
+
+      prevX = normX;
+      prevY = normY;
+      isFirstMove = false;
+    };
+
+    // Only react to mouse/pen pointers so mobile vertical touch scrolling stays interference-free
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      scratch(e.clientX, e.clientY);
+    };
+    const onPointerLeave = () => {
+      isFirstMove = true;
+    };
+
+    section.addEventListener("pointermove", onPointerMove);
+    section.addEventListener("pointerleave", onPointerLeave);
+
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
         isHeroVisible = entry.isIntersecting;
         if (isHeroVisible && !contextLost) {
-          lastFrameTime = performance.now();
-          cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(step);
+          if (lastActivityTime > 0 && performance.now() - lastActivityTime <= 7500) {
+            wakeLoop();
+          }
         } else {
           cancelAnimationFrame(rafId);
+          rafId = 0;
         }
       },
       { threshold: 0.02 }
@@ -1115,10 +1148,9 @@ export function HeroRevealCanvas({
       e.preventDefault();
       contextLost = true;
       cancelAnimationFrame(rafId);
+      rafId = 0;
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
-
-    rafId = requestAnimationFrame(step);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -1128,7 +1160,6 @@ export function HeroRevealCanvas({
       window.removeEventListener("resize", scheduleBake);
       section.removeEventListener("pointermove", onPointerMove);
       section.removeEventListener("pointerleave", onPointerLeave);
-      section.removeEventListener("touchmove", onTouchMove);
       canvas.removeEventListener("webglcontextlost", onContextLost);
 
       const deleteDouble = (dfbo: DoubleFBO) => {
