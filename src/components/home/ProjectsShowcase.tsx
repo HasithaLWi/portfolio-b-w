@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
 
 type FilterOption = "Featured" | ProjectCategory;
 
+const MAX_HOME_PROJECTS = 8;
+
 const FILTER_TABS: FilterOption[] = [
   "Featured",
   "Web",
@@ -26,13 +28,14 @@ const FILTER_TABS: FilterOption[] = [
 
 export function ProjectsShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("Featured");
-  const featured = getFeaturedProjects();
   const allPublished = getPublishedProjects();
+  const featured = getFeaturedProjects().slice(0, MAX_HOME_PROJECTS);
 
-  const visibleProjects =
+  const visibleProjects = (
     activeFilter === "Featured"
       ? featured
-      : allPublished.filter((p) => p.category === activeFilter);
+      : allPublished.filter((p) => p.category === activeFilter)
+  ).slice(0, MAX_HOME_PROJECTS);
 
   return (
     <section
@@ -91,6 +94,30 @@ export function ProjectsShowcase() {
             </Reveal>
           ))}
         </div>
+
+        {/* Bottom View All Projects CTA */}
+        <Reveal delay={0.1}>
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#E4E4E7] pt-8 text-center sm:flex-row sm:text-left">
+            <p className="font-mono text-xs tracking-wide text-[#52525B]">
+              Showing{" "}
+              <span className="font-semibold text-[#09090B]">
+                {visibleProjects.length}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold text-[#09090B]">
+                {allPublished.length}
+              </span>{" "}
+              published projects
+            </p>
+            <Link
+              href="/projects"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#059669]"
+            >
+              <span>View All {allPublished.length} Projects</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

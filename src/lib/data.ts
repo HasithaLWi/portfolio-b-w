@@ -878,29 +878,46 @@ export const projects: Project[] = [
     thumbnail: {
       title: "Ovriax POS Counter & Retail Suite",
       caption: "Desktop retail billing app with fast barcode scanning, local backups, thermal receipts, and wireless phone pairing.",
+      imagePath: "/images/projects/Ovriax_POS_thumbnail5.webp",
       placeholderVariant: "terminal",
       highlights: ["Works Offline", "Thermal Receipts", "Phone Scanner"],
     },
     screenshots: [
       {
-        title: "Keyboard-First Counter Checkout",
-        caption: "Scan barcodes quickly, put bills on hold between customers, apply discounts, and calculate LKR taxes automatically.",
+        title: "Counter Lock & Quick PIN Sign-In",
+        caption: "Switch between cashiers quickly with a 4–8 digit counter PIN or full username & password login before opening the register.",
+        imagePath: "/images/projects/ovriax/ovriax-1_optimized_q95.webp",
         placeholderVariant: "terminal",
-        highlights: ["F1–F10 Shortcuts", "Exact Tax Math"],
+        highlights: ["4–8 Digit PIN", "Role-Based Access"],
       },
       {
-        title: "Shift Reports & Phone QR Pairing",
-        caption: "Count drawer cash by note value, trigger automatic database backups, and link Scanqivo via QR code.",
+        title: "Keyboard-First POS Counter",
+        caption: "Scan barcodes or search by name and SKU, hold customer bills, and check out fast with built-in F2–F10 counter shortcuts.",
+        imagePath: "/images/projects/ovriax/ovriax-2_optimized_q95.webp",
+        placeholderVariant: "terminal",
+        highlights: ["F2–F10 Hotkeys", "Barcode & Cart"],
+      },
+      {
+        title: "Cash Shifts, Sales History & Counter Themes",
+        caption: "Open cash shifts with starting float, filter sales and refund history by date, and switch across 6 live themes (shown in Lavender Violet).",
+        imagePath: "/images/projects/ovriax/ovriax-3_optimized_q95.webp",
         placeholderVariant: "dashboard",
-        highlights: ["End-of-Day Report", "QR Phone Pairing"],
+        highlights: ["Shifts & Refunds", "6 Counter Themes"],
+      },
+      {
+        title: "Store Settings, Tax & 80mm Receipt Preview",
+        caption: "Manage store receipt details, LKR VAT (18%) & SSCL (2.5%) tax rules, store-wide themes, backups, and mobile scanner pairing with live 80mm preview.",
+        imagePath: "/images/projects/ovriax/ovriax-4_optimized_q95.webp",
+        placeholderVariant: "dashboard",
+        highlights: ["LKR VAT & SSCL", "80mm Receipt Preview"],
       },
     ],
     videos: [
-      {
-        title: "Ovriax POS Counter Checkout & Hardware Tour",
-        caption: "Drop a local .mp4 demo into /public/videos/ and configure url in src/lib/data.ts.",
-        duration: "02:45",
-      },
+      // {
+      //   title: "Ovriax POS Counter Checkout & Hardware Tour",
+      //   caption: "Drop a local .mp4 demo into /public/videos/ and configure url in src/lib/data.ts.",
+      //   duration: "02:45",
+      // },
     ],
     caseStudy: {
       overview:
@@ -1034,7 +1051,7 @@ export const projects: Project[] = [
     thumbnail: {
       title: "ETec Manager Desktop Workspace",
       caption: "Real production interface for inventory, sales invoicing, and repair logging.",
-      imagePath: "/images/projects/etec-1.png",
+      imagePath: "/images/projects/etec-thumb.webp",
       placeholderVariant: "dashboard",
       highlights: ["JavaFX Native UI", "Hibernate ORM", "40% Faster Admin"],
     },

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { BackButton } from "./BackButton";
 
 interface BreadcrumbItem {
   label: string;
@@ -12,6 +13,8 @@ interface PageHeaderProps {
   title: string;
   description: string;
   breadcrumbs?: BreadcrumbItem[];
+  backHref?: string;
+  showBackButton?: boolean;
   children?: React.ReactNode;
 }
 
@@ -20,8 +23,15 @@ export function PageHeader({
   title,
   description,
   breadcrumbs,
+  backHref,
+  showBackButton = true,
   children,
 }: PageHeaderProps) {
+  const resolvedBackHref =
+    backHref ??
+    breadcrumbs?.findLast((crumb) => Boolean(crumb.href))?.href ??
+    "/";
+
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-[#050505] pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
       <div
@@ -34,27 +44,40 @@ export function PageHeader({
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400"
-          >
-            <Link href="/" className="transition hover:text-white">
-              Home
-            </Link>
-            {breadcrumbs.map((crumb) => (
-              <React.Fragment key={crumb.label}>
-                <ChevronRight className="h-3.5 w-3.5 text-zinc-600" aria-hidden="true" />
-                {crumb.href ? (
-                  <Link href={crumb.href} className="transition hover:text-white">
-                    {crumb.label}
-                  </Link>
-                ) : (
-                  <span className="text-zinc-200">{crumb.label}</span>
-                )}
-              </React.Fragment>
-            ))}
-          </nav>
+        {(showBackButton || (breadcrumbs && breadcrumbs.length > 0)) && (
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            {showBackButton && <BackButton fallbackHref={resolvedBackHref} />}
+
+            {showBackButton && breadcrumbs && breadcrumbs.length > 0 && (
+              <span
+                aria-hidden="true"
+                className="hidden h-4 w-px bg-white/15 sm:inline-block"
+              />
+            )}
+
+            {breadcrumbs && breadcrumbs.length > 0 && (
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400"
+              >
+                <Link href="/" className="transition hover:text-white">
+                  Home
+                </Link>
+                {breadcrumbs.map((crumb) => (
+                  <React.Fragment key={crumb.label}>
+                    <ChevronRight className="h-3.5 w-3.5 text-zinc-600" aria-hidden="true" />
+                    {crumb.href ? (
+                      <Link href={crumb.href} className="transition hover:text-white">
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span className="text-zinc-200">{crumb.label}</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </nav>
+            )}
+          </div>
         )}
 
         <p className="font-mono text-xs font-semibold tracking-[0.24em] text-[#10B981] uppercase">
