@@ -56,6 +56,7 @@ export function ProjectVideoGallery({
               src={activeVideo.url}
               controls
               playsInline
+              preload="metadata"
               onError={() => setVideoFailed(true)}
               className="h-full w-full object-contain"
             />

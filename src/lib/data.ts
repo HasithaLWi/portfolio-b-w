@@ -1071,8 +1071,9 @@ export const projects: Project[] = [
     videos: [
       {
         title: "ETec Manager Application Walkthrough",
-        caption: "Upload etec-demo.mp4 to /public/videos/ and update url in src/lib/data.ts when ready.",
-        duration: "02:15",
+        caption: "Live desktop walkthrough of inventory management, counter billing, returns handling, and repair ticket workflows.",
+        url: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/videos/etec-demo.webm",
+        duration: "07:21",
       },
     ],
     caseStudy: {
@@ -1625,15 +1626,15 @@ export const projects: Project[] = [
     categoryLabel: "Chrome Extension & Dual Subtitle Engine",
     projectType: "Browser Extension",
     year: "2026",
-    role: "Extension & TypeScript Developer",
+    role: "Extension & React TypeScript Developer",
     shortDescription:
-      "Browser extension and companion player rendering synchronized dual subtitles (e.g. Sinhala & English) with persistent caching, ±0.1s sync offsets, and drag-and-drop.",
-    techStack: ["TypeScript", "Vite", "HTML5", "Tailwind CSS"],
+      "Browser extension and companion player showing two synchronized subtitles at once (e.g., Sinhala & English) with auto-saved storage, quick timing offsets, D-Pad positioning, and drag-and-drop.",
+    techStack: ["React", "TypeScript", "Vite", "HTML5"],
     contributions: [
-      "Chrome Side Panel & Popup Architecture",
-      "Dual UTF-8 Subtitle Parser (.srt / .vtt)",
-      "Real-Time Track Offset Sync Engine",
-      "Persistent Browser Storage Caching",
+      "Chrome Side Panel & Quick Toolbar Popup",
+      "Dual UTF-8 Subtitle Reader (.srt / .vtt)",
+      "Live Per-Track Sync & 2D Position Controls",
+      "Auto-Saved Browser Storage Cache",
     ],
     repoLinks: [
       { label: "GitHub Repo", url: "https://github.com/HasithaLWi/duel-subtitle-player" },
@@ -1652,13 +1653,24 @@ export const projects: Project[] = [
     ],
     usage: {
       steps: [
-        "Download and extract duel-subtitle-player-extension.zip to a folder on your computer.",
-        "Open Chrome, Edge, or Brave, navigate to chrome://extensions, and enable Developer mode in the top-right corner.",
-        "Click Load unpacked and select the extracted folder.",
-        "Open any streaming video, click the SubDual toolbar icon, or press Alt+S to open the Side Panel and load dual .srt / .vtt tracks.",
+        "Download duel-subtitle-player-extension.zip and extract it to a folder on your computer.",
+        "Open Chrome, Edge, or Brave, go to chrome://extensions, and switch on \"Developer mode\" in the top-right corner.",
+        "Click \"Load unpacked\" in the top-left corner and select the extracted extension folder (or dist/).",
+        "Open any online video or movie, click the pinned SubDual icon (\"Video Detected\"), and click \"Open Full Side Panel Controls\" (or press Alt+S).",
+        "Upload or drag-and-drop .srt / .vtt files into Subtitle 1 (Primary) and Subtitle 2 (Secondary), then tune sync offsets, colors, background style, and D-Pad screen placement.",
       ],
       shortcuts: [
-        { keys: "Alt + S", action: "Open full SubDual Side Panel controls" },
+        { keys: "Alt + S", action: "Open / close SubDual Side Panel" },
+        { keys: "Alt + ↑ / ↓", action: "Move subtitles vertically (Up / Down)" },
+        { keys: "Alt + ← / →", action: "Move subtitles horizontally (Left / Right)" },
+        { keys: "[ / ]", action: "Adjust Subtitle 1 sync offset (±0.2s)" },
+        { keys: "{ / }", action: "Adjust Subtitle 2 sync offset (±0.2s)" },
+        { keys: "\\", action: "Show / hide subtitle overlay" },
+        { keys: "Space", action: "Play / pause video" },
+      ],
+      notes: [
+        "Uploaded subtitle files stay cached in browser storage so refreshing the page or changing styles will not clear them.",
+        "Supports full UTF-8 languages including Sinhala, English, Tamil, Spanish, French, and Japanese.",
       ],
     },
     featured: false,
@@ -1666,41 +1678,64 @@ export const projects: Project[] = [
     thumbnail: {
       title: "SubDual Dual Subtitle Extension",
       caption: "Simultaneous primary & secondary subtitle tracks over any online video player.",
+      imagePath: "/images/projects/subdual-thumb.webp",
       placeholderVariant: "extension",
       highlights: ["Chrome Side Panel", "UTF-8 Sinhala/English", "±0.1s Sync"],
     },
     screenshots: [
       {
-        title: "Side Panel & Live Styling Controls",
-        caption: "Drag-and-drop .srt/.vtt tracks with independent 2D placement and font controls.",
+        title: "Step 2 — Enable Chrome Developer Mode",
+        caption: "Open chrome://extensions in Chrome, Edge, or Brave and toggle on \"Developer mode\" in the top-right corner.",
+        imagePath: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/step_2_optimized_q95.webp",
         placeholderVariant: "extension",
-        highlights: ["Drag & Drop", "Persistent Cache"],
+        highlights: ["chrome://extensions", "Developer Mode On"],
+      },
+      {
+        title: "Step 3 — Load the Unpacked Extension",
+        caption: "Click \"Load unpacked\" in the top-left corner and choose the extracted SubDual extension folder (or dist/).",
+        imagePath: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/step_3_optimized_q95.webp",
+        placeholderVariant: "extension",
+        highlights: ["Load Unpacked", "Select Folder"],
+      },
+      {
+        title: "Step 4 — Detect Video & Open Side Panel",
+        caption: "Play any online video, click the SubDual toolbar icon (\"Video Detected\"), and launch Full Side Panel Controls (Alt+S).",
+        imagePath: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/step_4_optimized_q95.webp",
+        placeholderVariant: "extension",
+        highlights: ["Video Detected", "Alt+S Side Panel"],
+      },
+      {
+        title: "Step 5 — Load Dual Subtitles & Customize Display",
+        caption: "Load .srt / .vtt tracks into Subtitle 1 & 2, fine-tune timing offsets (±0.1s / ±0.5s), style fonts/backgrounds, and move with the D-Pad.",
+        imagePath: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/step_5_optimized_q95.webp",
+        placeholderVariant: "extension",
+        highlights: ["Subtitle 1 & 2", "Offsets & D-Pad"],
       },
     ],
     videos: [
-      {
-        title: "SubDual Extension Demo",
-        caption: "Add demo clip in src/lib/data.ts.",
-        duration: "01:45",
-      },
+      // {
+      //   title: "SubDual Extension Demo",
+      //   caption: "Add demo clip in src/lib/data.ts.",
+      //   duration: "01:45",
+      // },
     ],
     caseStudy: {
       overview:
-        "SubDual is a TypeScript + Vite Chrome extension and player enabling language learners and multilingual viewers to watch streaming videos with two synchronized subtitle tracks simultaneously.",
+        "SubDual is a browser extension and standalone player built with React, TypeScript, and Vite so viewers and language learners can watch videos with two synchronized subtitle languages on screen at the same time.",
       challenge:
-        "Standard video players restrict viewers to one subtitle track, wipe local subtitle state on refresh, and rarely allow independent offset calibration per language.",
+        "Most video players only allow one subtitle track at a time, lose loaded local subtitles on refresh, and offer no quick way to fix sync delays or move captions independently.",
       solution:
-        "Built a Chrome Side Panel (`Alt+S`) and overlay renderer supporting full UTF-8 character sets (Sinhala, English, Tamil, Japanese, etc.), independent ±0.1s/±0.5s timing offsets, 2D positioning, and persistent browser caching.",
+        "Built a Chrome Side Panel (`Alt+S`) and toolbar popup alongside a draggable on-video overlay supporting UTF-8 scripts (Sinhala, English, Tamil, Japanese, etc.), independent ±0.1s/±0.5s sync offsets, D-Pad 2D positioning, custom styling, and persistent browser caching.",
       architecture:
-        "Vite + TypeScript browser extension bundling popup, Chrome Side Panel, and content-script video overlay synchronization.",
+        "React 18 + TypeScript + Vite extension bundling the toolbar popup, Chrome Side Panel, standalone HLS player, and background/content-script overlay manager.",
       keyFeatures: [
-        "Simultaneous dual-track rendering over web video players",
-        "Full Unicode/UTF-8 rendering for Sinhala, Tamil, English, Japanese & more",
-        "Independent per-track time offset calibration and persistent storage caching",
-        "Drag-and-drop `.srt` and `.vtt` loading with customizable 2D positioning",
+        "Watch with two synchronized subtitle tracks at once over streaming players (YouTube, MP4, HLS) or the standalone player",
+        "Full Unicode/UTF-8 rendering for Sinhala, Tamil, English, Spanish, French, Japanese, and more",
+        "Independent sync offsets (±0.1s / ±0.5s buttons and keyboard shortcuts) plus auto-saved storage across page refreshes",
+        "Drag-and-drop `.srt` / `.vtt` loading with font sizing, custom text colors, background opacity presets, and D-Pad 2D positioning",
       ],
       outcomes: [
-        "Eliminated subtitle reset loss across page refreshes and style updates",
+        "Kept loaded subtitle tracks intact across page reloads and live style edits using browser storage caching",
       ],
     },
   },
