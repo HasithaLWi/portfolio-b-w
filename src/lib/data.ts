@@ -451,21 +451,45 @@ export const projects: Project[] = [
     thumbnail: {
       title: "Scanqivo Mobile & Web Ecosystem",
       caption: "Cloud Stock Manager, QR & Barcode Studio, Wi-Fi POS Bridge, and Next.js Admin Portal.",
+      imagePath: "/images/projects/scanqivo-thumb.webp",
       placeholderVariant: "mobile",
       highlights: ["Expo SDK 58", "Wi-Fi POS (:47830)", "Vercel Admin Portal"],
     },
     screenshots: [
       {
-        title: "Startup Workspace Hub & Continuous Scanner",
-        caption: "Switch cleanly between Stock Manager, QR & Barcode Studio, and External POS Scanner.",
+        title: "Stock Manager & Inventory KPIs",
+        caption: "Live LKR inventory valuation, product and scan counts, low-stock alerts, one-tap Scan Product, New QR shortcuts, and recent scan activity.",
+        imagePath: "/images/projects/scanqivo/scanqivo-stock.webp",
         placeholderVariant: "mobile",
-        highlights: ["Continuous Camera Scan", "Auto-Open Preference"],
+        highlights: ["LKR Valuation KPIs", "Low-Stock Alerts"],
       },
       {
-        title: "QR & Barcode Studio",
-        caption: "Decode Wi-Fi/URLs/codes and generate custom PNG labels with Share & Save to Gallery.",
+        title: "Offline QR & Barcode Studio",
+        caption: "Scan or decode any code and generate custom QRs for links, text, Wi-Fi networks, or unique SKUs — with Copy Value, Share PNG, and Save to Gallery.",
+        imagePath: "/images/projects/scanqivo/scanqivo-qr-studio.webp",
         placeholderVariant: "mobile",
-        highlights: ["PNG Export", "On-Device Share"],
+        highlights: ["PNG Export", "100% Offline Studio"],
+      },
+      {
+        title: "Wi-Fi External POS Scanner (:47830)",
+        caption: "Stream barcodes directly to the Ovriax Desktop POS cart, scan to register new products, check live POS stock/prices, or run offline shelf stocktakes.",
+        imagePath: "/images/projects/scanqivo/scanqivo-pos-scanner.webp",
+        placeholderVariant: "mobile",
+        highlights: ["Wi-Fi POS (:47830)", "Offline Stocktake"],
+      },
+      {
+        title: "Startup Workspace Switcher",
+        caption: "Launch straight into Cloud Stock Manager, Offline QR & Barcode Studio, or External POS Scanner — with an optional quick-launch toggle.",
+        imagePath: "/images/projects/scanqivo/scanqivo-workspace.webp",
+        placeholderVariant: "mobile",
+        highlights: ["3 Workspaces", "Auto-Open Toggle"],
+      },
+      {
+        title: "Cloud Account Sign-In",
+        caption: "Protected Firebase authentication keeping each user's cloud inventory, product photos, and scan activity logs private.",
+        imagePath: "/images/projects/scanqivo/scanqivo-login.webp",
+        placeholderVariant: "mobile",
+        highlights: ["Firebase Auth", "User-Isolated Data"],
       },
       {
         title: "Scanqivo Web — APK Portal & Admin Console",
@@ -475,11 +499,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "Scanqivo Mobile & Wi-Fi POS Scanner Demo",
-        caption: "Drop a local .mp4/.webm demo into /public/videos/ or link a YouTube walkthrough in src/lib/data.ts.",
-        duration: "02:30",
-      },
+      // {
+      //   title: "Scanqivo Mobile & Wi-Fi POS Scanner Demo",
+      //   caption: "Drop a local .mp4/.webm demo into /public/videos/ or link a YouTube walkthrough in src/lib/data.ts.",
+      //   duration: "02:30",
+      // },
     ],
     caseStudy: {
       overview:
@@ -507,12 +531,12 @@ export const projects: Project[] = [
     slug: "mobidock-desktop",
     title: "MobiDock — Desktop Suite",
     category: "Desktop",
-    categoryLabel: "Windows Rust + Tauri + wgpu Bridge",
+    categoryLabel: "Windows Phone-to-PC Bridge & Screen Mirror",
     projectType: "Systems Software",
     year: "2026",
-    role: "Rust & Desktop Systems Architect",
+    role: "Desktop & Systems Software Engineer",
     shortDescription:
-      "Windows desktop host for MobiDock (DeskBridge) combining a 5-crate Rust daemon, Tauri v2 + React control hub, native wgpu screen mirror viewport, and USB/Wi-Fi encrypted pairing.",
+      "Windows desktop control hub that connects your Android phone over local Wi-Fi or USB — enabling two-way screen mirroring, drag-and-drop file sharing, clipboard sync, webcam/mic routing, and gamepad support.",
     techStack: [
       "Rust",
       "Tauri",
@@ -523,10 +547,10 @@ export const projects: Project[] = [
       "Win32 API",
     ],
     contributions: [
-      "5-Crate Rust Workspace (protocol, transport, mirror, win-native, daemon)",
-      "Native wgpu YUV->RGB Screen Mirror & Gaming Keymapper",
-      "Tauri v2 + React Control Hub (Zero Video IPC Bottleneck)",
-      "USB ADB Tunnel + mDNS Wi-Fi TLS 1.3 & AES-256-GCM",
+      "Quick QR & 6-Digit PIN Wi-Fi/USB Pairing",
+      "Live wgpu Screen Mirroring (Phone ↔ PC)",
+      "Clipboard Sync, File Drop & Audio Routing",
+      "Visual Keymapper & Controller Passthrough",
     ],
     repoLinks: [
       { label: "Monorepo (Desktop + Android)", url: "https://github.com/HasithaLWi/mobile-desk-port" },
@@ -558,36 +582,44 @@ export const projects: Project[] = [
     ],
     usage: {
       steps: [
-        "Download and install MobiDock-Windows-v0.6.0-setup.exe (or run standalone MobiDock-Windows-v0.6.0.exe directly on Windows 10/11).",
-        "Install the companion MobiDock Android App on your phone and connect over USB (ADB) or the same local Wi-Fi network.",
-        "Open the Tauri Control Hub to discover your device via mDNS or ADB tunnel and approve the pairing handshake.",
-        "Use the native wgpu viewport for hardware-decoded screen mirroring, gaming keymapper profiles, clipboard sync, and file transfers.",
+        "Download and install MobiDock-Windows-v0.6.0-setup.exe (or run the portable MobiDock-Windows-v0.6.0.exe directly on Windows 10/11).",
+        "Open MobiDock on your PC to display the Quick Pair QR code, local IP, and 6-digit Pair PIN.",
+        "Open the MobiDock Android app on your phone, tap Scan PC QR (or connect over USB), and confirm the matching verification code.",
+        "Launch the Live Screen window to view or control your phone, share your PC desktop to the phone, drop files directly into the window, or enable Gaming Mode & Keymapper.",
+      ],
+      shortcuts: [
+        { keys: "F1", action: "Lock / release cursor in Gaming Keymapper Mode" },
+        { keys: "F11", action: "Toggle fullscreen in the Live Screen mirror window" },
+        { keys: "Right / Middle Click", action: "Android Back / Home navigation inside Live Screen" },
       ],
       notes: [
-        "Shares the HasithaLWi/mobile-desk-port monorepo with MobiDock Android App (`desktop/` crates & `tauri-app`).",
-        "Decouples the Tauri React UI from the native wgpu mirror viewport to avoid WebView video IPC overhead.",
+        "Works 100% over your local Wi-Fi or USB cable with encrypted sessions — zero cloud servers required.",
+        "Shares the HasithaLWi/mobile-desk-port repository with the MobiDock Android Companion App.",
       ],
     },
     featured: true,
     published: true,
     thumbnail: {
       title: "MobiDock Desktop Control Hub (v0.6.0)",
-      caption: "Rust + Tauri v2 control center paired with a native wgpu mirroring viewport.",
+      caption: "Windows desktop bridge with QR pairing, live phone screen mirror, clipboard sync, audio routing, and gaming keymapper.",
+      imagePath: "/images/projects/mobidock/mobidock-desktop-thumb.webp",
       placeholderVariant: "dashboard",
-      highlights: ["Rust + wgpu", "NSIS + Portable .exe", "USB ADB & Wi-Fi TLS"],
+      highlights: ["Rust + wgpu", "Two-Way Mirror", "USB & Wi-Fi"],
     },
     screenshots: [
       {
-        title: "Tauri Control Hub & Paired Devices",
-        caption: "Manage USB/Wi-Fi pairing, clipboard sync, file transfers, and session security.",
+        title: "Quick Pair Hub, Telemetry & PC Mirror Controls",
+        caption: "Pair instantly via QR code + 6-digit PIN, monitor packet/audio activity, drop files to phone, configure PC -> Phone display sharing, and launch the visual keymapper.",
+        imagePath: "/images/projects/mobidock/desktop-hub.webp",
         placeholderVariant: "dashboard",
-        highlights: ["P-256 ECDH + AES-GCM", "Tauri v2"],
+        highlights: ["QR & 6-Digit PIN", "Audio & File Drop"],
       },
       {
-        title: "Native wgpu Mirror Viewport & Keymapper",
-        caption: "Direct YUV->RGB rendering viewport decoupled from webview IPC with keymapper profiles.",
+        title: "Live Phone Screen Window & Active Session",
+        caption: "Connected Samsung SM-A055F streaming 720×1600 live H.264 video directly inside the dedicated Windows mirror viewport alongside real-time phone controls.",
+        imagePath: "/images/projects/mobidock/desktop-mirror.webp",
         placeholderVariant: "terminal",
-        highlights: ["Native wgpu", "Low-Latency Mirror"],
+        highlights: ["H.264 Live Screen", "Native wgpu Window"],
       },
     ],
     videos: [
@@ -599,22 +631,23 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        "The Windows desktop half of MobiDock (DeskBridge v0.6.0) is a zero-cloud device bridge engine written in Rust — combining five modular workspace crates (`bridge-protocol`, `bridge-transport`, `bridge-win-native`, `bridge-mirror`, `bridge-daemon`), a Tauri v2 React control hub, and a native `wgpu` rendering viewport.",
+        "The Windows desktop half of MobiDock (MobileDesk Bridge v0.6.0) connects an Android phone and Windows PC directly over local Wi-Fi or USB without cloud uploads — pairing a Rust background engine and Tauri v2 + React control center with a separate hardware-accelerated display window.",
       challenge:
-        "Streaming Android screen frames and real-time input events through browser/WebView IPC adds serialization overhead and frame jitter.",
+        "Standard remote screen apps either send data through external cloud servers or run video decoding inside browser panels, causing noticeable lag when mirroring screens, routing mic audio, or playing games.",
       solution:
-        "Isolated the lightweight Tauri v2 React control center from a dedicated native `wgpu` YUV→RGB decoding viewport, communicating directly with the Rust `bridge-daemon` over binary 16-byte envelopes and compact 24-byte HID/sensor packets.",
+        "Built a fast Rust engine that keeps the control panel clean and runs live screen decoding in a dedicated GPU-accelerated window (`wgpu`), while giving users one-click toggles for clipboard sync, drag-and-drop files, audio/mic forwarding, phone notifications, and Xbox/PlayStation controller passthrough.",
       architecture:
-        "Shared `proto/bridge.proto` contract compiled via `prost`, dual transport (`USB ADB` tunnels + `mDNS` Wi-Fi TLS 1.3 TCP / AEAD UDP), and P-256 ECDH + HKDF-SHA256 + AES-256-GCM session encryption.",
+        "Five-crate Rust workspace paired with a Tauri v2 React UI, dedicated `wgpu` screen window, encrypted local TCP/UDP transport over USB ADB or shop Wi-Fi, and shared Protobuf messages with the Android app.",
       keyFeatures: [
-        "Five-crate Rust workspace runnable via `cargo test --workspace` with Windows Win32 adapters",
-        "Native `wgpu` YUV→RGB hardware decode viewport with gaming keymapper profiles",
-        "Zero-cloud local pairing over USB ADB or Wi-Fi TLS 1.3 + encrypted UDP datagrams",
-        "Automated GitHub Releases delivering both NSIS installer (`setup.exe`) and portable `.exe` + SHA256SUMS",
+        "Fast Quick Pair setup using local IP selection, QR scan, 6-digit PIN, and session verification code",
+        "Two-way screen sharing: view & control Android in a smooth `wgpu` window (plus Extended Display mode) or mirror your Windows screen to the phone",
+        "Phone audio playback on PC speakers, virtual microphone routing, drag-and-drop file transfer, and two-way clipboard sync",
+        "Gaming Mode with visual keymapper editor (`F1` cursor lock) and Xbox / PlayStation controller passthrough",
+        "Published GitHub Releases with both a 5.36 MB Windows installer (`setup.exe`) and standalone portable executable",
       ],
       outcomes: [
-        "Eliminated WebView IPC video bottlenecks by separating the native `wgpu` mirror window",
-        "Published checksummed v0.6.0 Windows installer and portable release binaries",
+        "Eliminated UI lag by separating control settings from the hardware-decoded live mirror window",
+        "Shipped verified v0.6.0 Windows installer and portable builds with SHA256 checksums",
       ],
     },
   },
@@ -623,12 +656,12 @@ export const projects: Project[] = [
     slug: "mobidock-android",
     title: "MobiDock — Android Companion App",
     category: "Mobile",
-    categoryLabel: "Kotlin & Jetpack Compose Bridge App",
+    categoryLabel: "Android Bridge, Trackpad & Mirror App",
     projectType: "Mobile App",
     year: "2026",
-    role: "Android & Protocol Engineer",
+    role: "Android & Mobile Bridge Developer",
     shortDescription:
-      "Android companion app (Kotlin + Jetpack Compose) for MobiDock Desktop featuring one-tap MediaProjection mirroring, touchpad input, Camera2/Audio streaming, sensors, and BiometricPrompt pairing.",
+      "Kotlin & Jetpack Compose Android app that links to MobiDock Desktop via QR code or USB — turning your phone into a live screen/camera broadcaster, wireless multitouch trackpad, and full PC keyboard.",
     techStack: [
       "Kotlin",
       "Jetpack Compose",
@@ -637,10 +670,10 @@ export const projects: Project[] = [
       "TLS 1.3",
     ],
     contributions: [
-      "Jetpack Compose Companion UI (Standard & Full Flavors)",
-      "Pure-Kotlin `core-protocol` Binary & Crypto Module",
-      "One-Tap MediaProjection Screen Sharing & Touchpad",
-      "Camera2, AudioRecord, SensorManager & BiometricPrompt",
+      "QR / Manual IP Quick Pair & Biometric Lock",
+      "HD Screen Share, Webcam & Microphone Stream",
+      "Wireless Multitouch Pad & Full PC Keyboard",
+      "Standard & Full Edition Android APKs",
     ],
     repoLinks: [
       { label: "Monorepo (Android + Desktop)", url: "https://github.com/HasithaLWi/mobile-desk-port" },
@@ -666,36 +699,39 @@ export const projects: Project[] = [
     ],
     usage: {
       steps: [
-        "For direct installation on your phone, download MobiDock-Android-Standard-v0.6.0.apk (excludes Notification Access to stay Play-Protect-friendly).",
-        "If you want Notification Mirroring and full Screen Control (Full Edition), install via ADB: adb install MobiDock-Android-Full-v0.6.0.apk.",
-        "Open MobiDock on Android and ensure MobiDock Desktop is running on your Windows PC over the same Wi-Fi network or USB debugging cable.",
-        "Approve the connection using Android BiometricPrompt, then toggle MediaProjection screen share, Touchpad, Camera/Audio, or File Transfer.",
+        "Download MobiDock-Android-Standard-v0.6.0.apk directly onto your phone (built to install cleanly without triggering extra Play Protect blocks).",
+        "If you want Notification Mirroring and full PC -> Phone touch control (Full Edition), install via USB: adb install MobiDock-Android-Full-v0.6.0.apk.",
+        "Open MobiDock on Android, tap Scan PC QR (or enter your PC's local IP), and confirm the connection with fingerprint/biometric lock.",
+        "Choose Screen Quality (Native, 1080p, or 720p) to start sharing your phone screen, camera, or mic, or switch to the Pad and Keys tabs to control Windows wirelessly.",
       ],
       notes: [
-        "Shares the HasithaLWi/mobile-desk-port monorepo with MobiDock Desktop (`android/core-protocol` & `android/app`).",
-        "Minimum Android SDK 26 (Android 8.0), compiled against SDK 35 with Standard & Full Gradle product flavors.",
+        "Shares the HasithaLWi/mobile-desk-port repository with MobiDock Desktop Suite.",
+        "Supports Android 8.0+ (SDK 26 to SDK 35) with Light/Dark theme and Landscape orientation toggles.",
       ],
     },
     featured: true,
     published: true,
     thumbnail: {
-      title: "MobiDock Android App (v0.6.0)",
-      caption: "Jetpack Compose companion with Standard & Full APKs, MediaProjection, Touchpad & Biometrics.",
+      title: "MobiDock Android Companion App (v0.6.0)",
+      caption: "Android companion with QR pairing, HD screen & webcam sharing, wireless touchpad, and full virtual PC keyboard.",
+      imagePath: "/images/projects/mobidock/mobidock-android-thumb.webp",
       placeholderVariant: "mobile",
-      highlights: ["Kotlin + Compose", "Standard & Full APKs", "MediaProjection + Biometric"],
+      highlights: ["Kotlin + Compose", "Touchpad & Keys", "Standard & Full APKs"],
     },
     screenshots: [
       {
-        title: "Device Pairing & Biometric Confirmation",
-        caption: "High-contrast light-default Compose interface with BiometricPrompt security approval.",
+        title: "Companion Hub, Stream Quality & Media Tools",
+        caption: "Connect via Scan PC QR or Manual IP, choose Native / 1080p / 720p quality, toggle Webcam, Rear camera, Mic, Motion, Send Clip/File, and switch Pad / Keys / Split / Screen modes.",
+        imagePath: "/images/projects/mobidock/android-hub.webp",
         placeholderVariant: "mobile",
-        highlights: ["BiometricPrompt", "mDNS & USB ADB"],
+        highlights: ["Scan PC QR", "Screen, Cam & Mic"],
       },
       {
-        title: "Touchpad, MediaProjection & File Bridge",
-        caption: "One-tap screen sharing, wireless trackpad mode, Camera2/audio hooks, and sensor streaming.",
+        title: "Wireless Multitouch Trackpad & Full PC Keyboard",
+        caption: "Control your Windows cursor using 1-finger tap/drag and 2-finger scroll gestures alongside Left/Right Click buttons and full Esc, Tab, F5, F11, Ctrl, Win, Alt, and QWERTY keys.",
+        imagePath: "/images/projects/mobidock/android-input.webp",
         placeholderVariant: "mobile",
-        highlights: ["One-Tap Mirror", "Touchpad Mode"],
+        highlights: ["Multitouch Pad", "Full PC Keys"],
       },
     ],
     videos: [
@@ -707,22 +743,23 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        "The Android half of MobiDock (DeskBridge v0.6.0) pairs a pure-Kotlin JVM protocol/crypto module (`android/core-protocol`) with a modern Jetpack Compose companion app (`android/app`) and an ADB shell agent for low-latency phone-to-PC integration.",
+        "The Android companion for MobiDock (v0.6.0) is built with Kotlin and Jetpack Compose so your phone works as a wireless extension of your Windows PC — streaming your phone screen, camera, and audio, or acting as a smooth trackpad and PC keyboard from across the room.",
       challenge:
-        "Sideloaded Android apps requesting notification listener or remote screen control permissions can trigger Google Play Protect warnings during direct APK installation.",
+        "Installing Android APKs that include background notification access or remote touch control often causes Play Protect warnings for everyday phone users.",
       solution:
-        "Configured two Gradle product flavors (`standard` and `full`): the **Standard** APK omits Notification Access for smooth direct phone installs, while the **Full** APK enables full Notification Mirroring & Screen Control via `adb install`, sharing one Protobuf & P-256 ECDH core.",
+        "Released two Android builds from one shared codebase: the **Standard APK** leaves out sensitive permissions for hassle-free direct installation, while the **Full APK** unlocks PC -> Phone remote control and live Notification Mirroring when installed via ADB.",
       architecture:
-        "Two-module Gradle setup (`:core-protocol` pure-Kotlin testable on JDK 21 + `:app` Jetpack Compose using `Camera2`, `AudioRecord`, `SensorManager`, `BiometricPrompt`, and `NotificationListenerService`).",
+        "Clean two-module Android architecture separating pure-Kotlin encrypted communication logic (matching the Windows Rust engine) from the Jetpack Compose UI, camera, audio, sensor, and biometric screens.",
       keyFeatures: [
-        "Play-Protect-friendly `Standard` and full-capability `Full` APK build flavors",
-        "One-tap `MediaProjection` screen sharing, wireless touchpad UI, and bidirectional clipboard/file sync",
-        "Pure-Kotlin `:core-protocol` binary envelope & AES-256-GCM crypto matching Rust desktop crates byte-for-byte",
-        "BiometricPrompt pairing approval so remote desktop access always stays user-authorized",
+        "Fast pairing via Scan PC QR or Manual IP with biometric confirmation and Verify Lock safety check",
+        "Flexible screen streaming (Native, Native 60fps, 1080p, 720p) with optional phone audio, rear webcam, and microphone streaming",
+        "Dedicated **Pad** workspace with 1-finger move/tap/drag, 2-finger scroll/right-click, and physical Left/Right click buttons",
+        "Full virtual **Keys** PC keyboard featuring Esc, Tab, F5, F11, Del, Ctrl, Win, Alt, numbers, and symbols",
+        "Bottom mode switcher (`Fullscreen`, `Pad`, `Keys`, `Split`, `Screen`) plus Dark Mode and Landscape lock toggles",
       ],
       outcomes: [
-        "Shipped v0.6.0 dual-flavor Android APKs (~8.6 MB) alongside the Windows desktop suite",
-        "Enabled JDK 21 unit testing of binary protocol and session crypto without an emulator",
+        "Shipped both v0.6.0 Standard (8.58 MB) and Full (8.60 MB) APKs alongside the Windows desktop suite",
+        "Delivered responsive wireless trackpad, keyboard, camera, and H.264 screen mirroring in one lightweight Android app",
       ],
     },
   },
@@ -780,6 +817,7 @@ export const projects: Project[] = [
     thumbnail: {
       title: "FloatDeck v0.2.2 Workspace",
       caption: "Always-on-top 64×64 floating bubble expanding into Active, Launch, and Shots HUD.",
+      imagePath: "/images/projects/floatdeck-thumb.webp",
       placeholderVariant: "terminal",
       highlights: ["Rust + Tauri v2", "Win32 PrintWindow", "Crash-Safe Journal"],
     },
