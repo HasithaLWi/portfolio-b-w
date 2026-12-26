@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { useSmartBack } from "./useSmartBack";
 
 interface BackButtonProps {
   fallbackHref?: string;
@@ -13,20 +13,7 @@ export function BackButton({
   fallbackHref = "/",
   label = "Back",
 }: BackButtonProps) {
-  const router = useRouter();
-
-  const handleBack = () => {
-    const isExternalEntry =
-      document.referrer !== "" &&
-      !document.referrer.startsWith(window.location.origin);
-
-    if (window.history.length > 1 && !isExternalEntry) {
-      router.back();
-      return;
-    }
-
-    router.push(fallbackHref);
-  };
+  const handleBack = useSmartBack(fallbackHref);
 
   return (
     <button

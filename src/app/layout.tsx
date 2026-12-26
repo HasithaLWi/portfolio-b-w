@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { FloatingScrollNav } from "@/components/layout/FloatingScrollNav";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { developer, siteConfig } from "@/lib/data";
@@ -65,6 +66,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingScrollNav />
       </body>
     </html>
   );
