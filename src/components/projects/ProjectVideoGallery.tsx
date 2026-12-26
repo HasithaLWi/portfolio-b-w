@@ -77,6 +77,12 @@ export function ProjectVideoGallery({
             </div>
           )}
         </div>
+
+        {hasPlayableSource && activeVideo.caption && (
+          <div className="border-t border-white/10 px-5 py-3 text-xs leading-relaxed text-zinc-400">
+            {activeVideo.caption}
+          </div>
+        )}
       </div>
 
       {/* Playlist Selector when multiple videos exist */}
