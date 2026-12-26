@@ -62,7 +62,10 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-white text-[#09090B] antialiased">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col bg-white text-[#09090B] antialiased"
+      >
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

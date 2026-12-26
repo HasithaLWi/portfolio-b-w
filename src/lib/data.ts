@@ -214,7 +214,7 @@ export const developer = {
   linkedin: "https://www.linkedin.com/in/hasitha-wijesinghe-964768415/",
   /** Place your PDF inside /public/cv/Hasitha-Wijesinghe-CV.pdf and set hasResumePdf: true */
   hasResumePdf: false,
-  resumeUrl: "/cv/Hasitha-Wijesinghe-CV.pdf",
+  resumeUrl: "/cv/HASITHA LAKSHAN WIJESINGHE.pdf",
   showSkillProjectCount: true,
 } as const;
 
