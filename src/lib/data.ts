@@ -195,7 +195,7 @@ export const developer = {
     "Software Engineering Undergraduate",
     "Full-Stack Web Engineer",
     "Mobile App Developer",
-    "Back-End Developer",
+    "Backend Developer",
     "Desktop & Systems Architect",
   ],
   statusText: "Available for work",
