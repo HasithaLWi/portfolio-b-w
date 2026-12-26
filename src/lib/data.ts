@@ -152,7 +152,7 @@ export const siteConfig = {
   siteTitle: "Hasitha Wijesinghe — Software Engineering Undergraduate",
   siteDescription:
     "Software engineer building production web platforms, React Native mobile apps, desktop systems, and applied AI & data workflows.",
-  siteUrl: "https://hasithalwi.vercel.app",
+  siteUrl: "https://hasithawijesingheportfolio.vercel.app",
   faviconPath: "/DP.png",
   ogImagePath: "/images/profile4.png",
   copyrightStartYear: 2025,
@@ -334,7 +334,7 @@ export const capabilities: CapabilityItem[] = [
 // ── 5. Education, Certifications & Experience ─────────────────────────────────
 export const education: TimelineEntry[] = [
   {
-    title: "B.Sc. (Hons) in Software Engineering",
+    title: "Higher National Diploma in Software Engineering (HDSE)",
     organization: "Institute of Software Engineering (IJSE)",
     period: "2025 – Present",
     description:
