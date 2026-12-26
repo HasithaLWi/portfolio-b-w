@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Film, Play } from "lucide-react";
 import type { VideoAsset } from "@/lib/data";
 import { cn, getYoutubeId } from "@/lib/utils";
@@ -16,12 +16,21 @@ export function ProjectVideoGallery({
 }: ProjectVideoGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   if (!videos || videos.length === 0) return null;
 
   const activeVideo = videos[selectedIndex] ?? videos[0];
   const youtubeId = activeVideo.url ? getYoutubeId(activeVideo.url) : null;
   const hasPlayableSource = Boolean(activeVideo.url) && !videoFailed;
+  const videoSrc =
+    activeVideo.url &&
+    !youtubeId &&
+    !activeVideo.poster &&
+    !activeVideo.url.includes("#")
+      ? `${activeVideo.url}#t=0.001`
+      : activeVideo.url;
 
   return (
     <div className="space-y-6">
@@ -50,16 +59,43 @@ export function ProjectVideoGallery({
               allowFullScreen
               className="h-full w-full border-0"
             />
-          ) : hasPlayableSource && activeVideo.url ? (
-            <video
-              key={activeVideo.url}
-              src={activeVideo.url}
-              controls
-              playsInline
-              preload="metadata"
-              onError={() => setVideoFailed(true)}
-              className="h-full w-full object-contain"
-            />
+          ) : hasPlayableSource && videoSrc ? (
+            <>
+              <video
+                ref={videoRef}
+                key={`${selectedIndex}-${activeVideo.url}`}
+                src={videoSrc}
+                poster={activeVideo.poster}
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => setHasStarted(true)}
+                onError={() => setVideoFailed(true)}
+                className="h-full w-full object-contain"
+              />
+              {!hasStarted && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = videoRef.current;
+                    if (!el) return;
+                    const playPromise = el.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                      playPromise.catch(() => {});
+                    }
+                  }}
+                  aria-label={`Play ${activeVideo.title}`}
+                  className="group absolute inset-x-0 top-0 bottom-12 z-10 flex cursor-pointer items-center justify-center bg-transparent transition-colors hover:bg-black/15"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-[#09090B]/80 text-white shadow-2xl backdrop-blur-md transition duration-200 group-hover:scale-105 group-hover:border-[#10B981] group-hover:bg-[#10B981] group-hover:text-[#050505] sm:h-16 sm:w-16">
+                    <Play
+                      className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              )}
+            </>
           ) : (
             <div className="editorial-grid-dark relative flex h-full w-full flex-col items-center justify-center px-6 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-[#10B981]">
@@ -97,6 +133,7 @@ export function ProjectVideoGallery({
                 onClick={() => {
                   setSelectedIndex(idx);
                   setVideoFailed(false);
+                  setHasStarted(false);
                 }}
                 className={cn(
                   "flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left transition",

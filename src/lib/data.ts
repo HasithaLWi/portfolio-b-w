@@ -66,6 +66,8 @@ export interface VideoAsset {
   caption: string;
   /** Local .mp4/.webm path inside /public/videos/ or a YouTube URL. Leave undefined to show the ready-to-add video placeholder theater. */
   url?: string;
+  /** Optional first-frame thumbnail image path inside /public/ (e.g. "/images/projects/videos/etec-poster.webp"). */
+  poster?: string;
   duration: string;
 }
 
@@ -201,7 +203,7 @@ export const developer = {
   location: "Sri Lanka · Remote Worldwide",
   responseSla: "Typically responds within 24 hours",
   tagline: "Building production web apps, React Native mobile tools, desktop software, and AI-assisted systems.",
-  bio: "I design and engineer end-to-end digital products — from responsive React & Next.js platforms and mobile inventory companions to native JavaFX/Rust desktop applications and applied data science pipelines.",
+  bio: "Software Engineering undergraduate building reliable web platforms, cross-platform mobile apps, native desktop utilities, and practical AI tools — from clean UI to solid backends.",
   secondaryBio:
     "Whether shipping a cross-platform Expo mobile workflow, an offline retail POS system, or a containerized Spring Boot API — I focus on clean architecture, sharp UI craft, and code that stays reliable in production.",
   portraitImage: "/images/profile4.png",
@@ -511,18 +513,18 @@ export const projects: Project[] = [
       challenge:
         "Retail teams need fast continuous camera scanning without clutter, private product photos that aren't exposed publicly, and a frictionless distribution & approval portal for Android APK testers.",
       solution:
-        "Built strict user-isolated Firestore rules backed by Firebase-JWT-authenticated private Supabase Storage buckets, SecureStore-encrypted LAN POS pairing (:47830), and a Next.js web portal (`scanqivo-web`) handling GitHub Release APK downloads and admin account/product-limit controls.",
+        "Built strict user-isolated Firestore rules backed by Firebase-JWT-authenticated private Supabase Storage buckets, SecureStore-encrypted LAN POS pairing (:47830), and a Next.js web portal (scanqivo-web) handling GitHub Release APK downloads and admin account/product-limit controls.",
       architecture:
-        "Expo Router app (`AuthContext`, `InventoryContext`, `PosCompanionContext`) paired with a Next.js 16 portal using `firebase-admin` and Supabase service-role cleanup routes.",
+        "Expo Router app (AuthContext, InventoryContext, PosCompanionContext) paired with a Next.js 16 portal using firebase-admin and Supabase service-role cleanup routes.",
       keyFeatures: [
-        "Continuous `expo-camera` scanner with torch, scan lock, deep-link QR (`scanqivo://product/{id}`), and 20-item paginated grid",
+        "Continuous expo-camera scanner with torch, scan lock, deep-link QR (scanqivo://product/{id}), and 20-item paginated grid",
         "Standalone QR & Barcode Studio supporting URL, Wi-Fi, text, and unique codes with Share & Gallery export",
         "Local shop Wi-Fi External POS Bridge (:47830) with offline stocktake queue resilience",
         "Companion Next.js portal resolving GitHub Release APKs with scannable QR and admin approval console",
       ],
       outcomes: [
         "Shipped unified v1.2.4 mobile ecosystem plus live Next.js portal at scanqivo.vercel.app",
-        "Enforced atomic `barcodeIndex` transactions and 50-record capped movement/scan audit logs",
+        "Enforced atomic barcodeIndex transactions and 50-record capped movement/scan audit logs",
       ],
     },
   },
@@ -609,7 +611,7 @@ export const projects: Project[] = [
     screenshots: [
       {
         title: "Quick Pair Hub, Telemetry & PC Mirror Controls",
-        caption: "Pair instantly via QR code + 6-digit PIN, monitor packet/audio activity, drop files to phone, configure PC -> Phone display sharing, and launch the visual keymapper.",
+        caption: "Pair instantly via QR code + 6-digit PIN, monitor packet/audio activity, drop files to phone, configure PC → Phone display sharing, and launch the visual keymapper.",
         imagePath: "/images/projects/mobidock/desktop-hub.webp",
         placeholderVariant: "dashboard",
         highlights: ["QR & 6-Digit PIN", "Audio & File Drop"],
@@ -623,11 +625,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "MobiDock Desktop Setup & Mirroring Demo",
-        caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
-        duration: "03:00",
-      },
+      // {
+      //   title: "MobiDock Desktop Setup & Mirroring Demo",
+      //   caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
+      //   duration: "03:00",
+      // },
     ],
     caseStudy: {
       overview:
@@ -635,15 +637,15 @@ export const projects: Project[] = [
       challenge:
         "Standard remote screen apps either send data through external cloud servers or run video decoding inside browser panels, causing noticeable lag when mirroring screens, routing mic audio, or playing games.",
       solution:
-        "Built a fast Rust engine that keeps the control panel clean and runs live screen decoding in a dedicated GPU-accelerated window (`wgpu`), while giving users one-click toggles for clipboard sync, drag-and-drop files, audio/mic forwarding, phone notifications, and Xbox/PlayStation controller passthrough.",
+        "Built a fast Rust engine that keeps the control panel clean and runs live screen decoding in a dedicated GPU-accelerated window (wgpu), while giving users one-click toggles for clipboard sync, drag-and-drop files, audio/mic forwarding, phone notifications, and Xbox/PlayStation controller passthrough.",
       architecture:
-        "Five-crate Rust workspace paired with a Tauri v2 React UI, dedicated `wgpu` screen window, encrypted local TCP/UDP transport over USB ADB or shop Wi-Fi, and shared Protobuf messages with the Android app.",
+        "Five-crate Rust workspace paired with a Tauri v2 React UI, dedicated wgpu screen window, encrypted local TCP/UDP transport over USB ADB or shop Wi-Fi, and shared Protobuf messages with the Android app.",
       keyFeatures: [
         "Fast Quick Pair setup using local IP selection, QR scan, 6-digit PIN, and session verification code",
-        "Two-way screen sharing: view & control Android in a smooth `wgpu` window (plus Extended Display mode) or mirror your Windows screen to the phone",
+        "Two-way screen sharing: view & control Android in a smooth wgpu window (plus Extended Display mode) or mirror your Windows screen to the phone",
         "Phone audio playback on PC speakers, virtual microphone routing, drag-and-drop file transfer, and two-way clipboard sync",
-        "Gaming Mode with visual keymapper editor (`F1` cursor lock) and Xbox / PlayStation controller passthrough",
-        "Published GitHub Releases with both a 5.36 MB Windows installer (`setup.exe`) and standalone portable executable",
+        "Gaming Mode with visual keymapper editor (F1 cursor lock) and Xbox / PlayStation controller passthrough",
+        "Published GitHub Releases with both a 5.36 MB Windows installer (setup.exe) and standalone portable executable",
       ],
       outcomes: [
         "Eliminated UI lag by separating control settings from the hardware-decoded live mirror window",
@@ -700,7 +702,7 @@ export const projects: Project[] = [
     usage: {
       steps: [
         "Download MobiDock-Android-Standard-v0.6.0.apk directly onto your phone (built to install cleanly without triggering extra Play Protect blocks).",
-        "If you want Notification Mirroring and full PC -> Phone touch control (Full Edition), install via USB: adb install MobiDock-Android-Full-v0.6.0.apk.",
+        "If you want Notification Mirroring and full PC → Phone touch control (Full Edition), install via USB: adb install MobiDock-Android-Full-v0.6.0.apk.",
         "Open MobiDock on Android, tap Scan PC QR (or enter your PC's local IP), and confirm the connection with fingerprint/biometric lock.",
         "Choose Screen Quality (Native, 1080p, or 720p) to start sharing your phone screen, camera, or mic, or switch to the Pad and Keys tabs to control Windows wirelessly.",
       ],
@@ -735,11 +737,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "MobiDock Android Companion Walkthrough",
-        caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
-        duration: "02:30",
-      },
+      // {
+      //   title: "MobiDock Android Companion Walkthrough",
+      //   caption: "Add local .mp4 demo into /public/videos/ and set url in src/lib/data.ts.",
+      //   duration: "02:30",
+      // },
     ],
     caseStudy: {
       overview:
@@ -747,15 +749,15 @@ export const projects: Project[] = [
       challenge:
         "Installing Android APKs that include background notification access or remote touch control often causes Play Protect warnings for everyday phone users.",
       solution:
-        "Released two Android builds from one shared codebase: the **Standard APK** leaves out sensitive permissions for hassle-free direct installation, while the **Full APK** unlocks PC -> Phone remote control and live Notification Mirroring when installed via ADB.",
+        "Released two Android builds from one shared codebase: the Standard APK leaves out sensitive permissions for hassle-free direct installation, while the Full APK unlocks PC → Phone remote control and live Notification Mirroring when installed via ADB.",
       architecture:
         "Clean two-module Android architecture separating pure-Kotlin encrypted communication logic (matching the Windows Rust engine) from the Jetpack Compose UI, camera, audio, sensor, and biometric screens.",
       keyFeatures: [
         "Fast pairing via Scan PC QR or Manual IP with biometric confirmation and Verify Lock safety check",
         "Flexible screen streaming (Native, Native 60fps, 1080p, 720p) with optional phone audio, rear webcam, and microphone streaming",
-        "Dedicated **Pad** workspace with 1-finger move/tap/drag, 2-finger scroll/right-click, and physical Left/Right click buttons",
-        "Full virtual **Keys** PC keyboard featuring Esc, Tab, F5, F11, Del, Ctrl, Win, Alt, numbers, and symbols",
-        "Bottom mode switcher (`Fullscreen`, `Pad`, `Keys`, `Split`, `Screen`) plus Dark Mode and Landscape lock toggles",
+        "Dedicated Pad workspace with 1-finger move/tap/drag, 2-finger scroll/right-click, and physical Left/Right click buttons",
+        "Full virtual Keys PC keyboard featuring Esc, Tab, F5, F11, Del, Ctrl, Win, Alt, numbers, and symbols",
+        "Bottom mode switcher (Fullscreen, Pad, Keys, Split, Screen) plus Dark Mode and Landscape lock toggles",
       ],
       outcomes: [
         "Shipped both v0.6.0 Standard (8.58 MB) and Full (8.60 MB) APKs alongside the Windows desktop suite",
@@ -836,21 +838,21 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "FloatDeck Window Manager & Sticky Shots Demo",
-        caption: "Add demo recording in /public/videos/ and configure url in src/lib/data.ts.",
-        duration: "02:15",
-      },
+      // {
+      //   title: "FloatDeck Window Manager & Sticky Shots Demo",
+      //   caption: "Add demo recording in /public/videos/ and configure url in src/lib/data.ts.",
+      //   duration: "02:15",
+      // },
     ],
     caseStudy: {
       overview:
-        "FloatDeck (v0.2.2) is a compact Windows productivity overlay built with Rust and Tauri v2 — starting as a draggable 64×64 floating bubble that expands on click or `Alt+Shift+Space` into Active windows, Hybrid App Launcher, and Screenshot management.",
+        "FloatDeck (v0.2.2) is a compact Windows productivity overlay built with Rust and Tauri v2 — starting as a draggable 64×64 floating bubble that expands on click or Alt+Shift+Space into Active windows, Hybrid App Launcher, and Screenshot management.",
       challenge:
         "Always-on-top window utilities often leave system windows stuck topmost after crashes, hijack maximized screens, or fail to capture clean non-occluded window screenshots.",
       solution:
-        "Built a PID-verified crash-recovery journal (`active_overrides.json`) that automatically restores `HWND_NOTOPMOST` states on restart/quit, a maximized-window unmaximize guard, and native Win32 `PrintWindow` capture cropped cleanly to `DWMWA_EXTENDED_FRAME_BOUNDS`.",
+        "Built a PID-verified crash-recovery journal (active_overrides.json) that automatically restores HWND_NOTOPMOST states on restart/quit, a maximized-window unmaximize guard, and native Win32 PrintWindow capture cropped cleanly to DWMWA_EXTENDED_FRAME_BOUNDS.",
       architecture:
-        "Tauri v2 shell (`tray-icon`, `global-shortcut`, `single-instance`) backed by native `windows` crate Win32/DWM/GDI integrations and a lightweight Vite + TypeScript frontend.",
+        "Tauri v2 shell (tray-icon, global-shortcut, single-instance) backed by native windows crate Win32/DWM/GDI integrations and a lightweight Vite + TypeScript frontend.",
       keyFeatures: [
         "Safe quit & automatic crash recovery resetting modified window flags and opacity",
         "Normal-by-default tracking with maximized window snap-to-floating guard",
@@ -1058,6 +1060,7 @@ export const projects: Project[] = [
         caption: "Full walkthrough of the editorial luxury storefront, catalog filters, garment lookbook & bag flow, Éléanore AI concierge, and Express 5 + MongoDB integration.",
         duration: "03:07",
         url: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/videos/aurevilux-demo_formatted.mp4",
+        poster: "/images/projects/videos/aurevilux-poster.webp",
       },
     ],
     caseStudy: {
@@ -1146,6 +1149,7 @@ export const projects: Project[] = [
         title: "ETec Manager Application Walkthrough",
         caption: "Live desktop walkthrough of inventory management, counter billing, returns handling, and repair ticket workflows.",
         url: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/videos/etec-demo.webm",
+        poster: "/images/projects/videos/etec-poster.webp",
         duration: "07:21",
       },
     ],
@@ -1229,11 +1233,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "ETech Storefront & Spring Boot Integration Demo",
-        caption: "Add demo recording path or YouTube link in src/lib/data.ts.",
-        duration: "03:00",
-      },
+      // {
+      //   title: "ETech Storefront & Spring Boot Integration Demo",
+      //   caption: "Add demo recording path or YouTube link in src/lib/data.ts.",
+      //   duration: "03:00",
+      // },
     ],
     caseStudy: {
       overview:
@@ -1297,11 +1301,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "Clinical Notebook & Findings Walkthrough",
-        caption: "Add a presentation walkthrough video in src/lib/data.ts when available.",
-        duration: "03:20",
-      },
+      // {
+      //   title: "Clinical Notebook & Findings Walkthrough",
+      //   caption: "Add a presentation walkthrough video in src/lib/data.ts when available.",
+      //   duration: "03:20",
+      // },
     ],
     caseStudy: {
       overview:
@@ -1309,7 +1313,7 @@ export const projects: Project[] = [
       challenge:
         "Raw hospital datasets contain severe missingness (e.g. 96.86% missing weight), survival-bias traps (deceased/hospice discharges), and coded ICD-9 diagnoses opaque to operational teams.",
       solution:
-        "Constructed a 4-phase Python & Jupyter pipeline eliminating survival bias (101,766 -> 100,114 clean encounters), enriching diagnosis codes, validating pharmacotherapy hypotheses, and deploying the VCI risk stratification score.",
+        "Constructed a 4-phase Python & Jupyter pipeline eliminating survival bias (101,766 → 100,114 clean encounters), enriching diagnosis codes, validating pharmacotherapy hypotheses, and deploying the VCI risk stratification score.",
       architecture:
         "Modular Jupyter Notebook analysis pipeline backed by Python data cleaning, statistical stratification, and clinical risk tier visual reporting.",
       keyFeatures: [
@@ -1368,11 +1372,11 @@ export const projects: Project[] = [
       },
     ],
     videos: [
-      {
-        title: "CyberCircuit Gameplay Preview",
-        caption: "Add screen-captured gameplay video in src/lib/data.ts.",
-        duration: "01:15",
-      },
+      // {
+      //   title: "CyberCircuit Gameplay Preview",
+      //   caption: "Add screen-captured gameplay video in src/lib/data.ts.",
+      //   duration: "01:15",
+      // },
     ],
     caseStudy: {
       overview:
@@ -1386,7 +1390,7 @@ export const projects: Project[] = [
       keyFeatures: [
         "GPU-rendered Skia game board with crisp tactile mobile feedback",
         "Real-time challenge timer, power-up tray, pause, settings, and victory modals",
-        "Centralized Zustand state management (`useGameStore`) for deterministic level loading",
+        "Centralized Zustand state management (useGameStore) for deterministic level loading",
         "Android EAS build ready alongside iOS and Web Expo targets",
       ],
       outcomes: [
@@ -1438,46 +1442,48 @@ export const projects: Project[] = [
       steps: [
         "Download LectureDocGenerator.exe (58.16 MB standalone executable — no Python installation needed) and double-click to launch.",
         "Open the Settings & API tab, paste your Google Gemini API Key, and click Save Settings to .env.",
-        "Switch to the Process Queue tab, click Add PDF Files (1 to 5 lecture slide decks), and click Start Generation to produce structured .docx study guides.",
+        "Switch to the Lecture PDFs tab, click Add PDF Files (1 to 5 lecture slide decks), and click Generate Study Guide (.docx) to monitor progress and open in Word directly.",
       ],
     },
     featured: false,
     published: true,
     thumbnail: {
-      title: "Lecture Document Generator v2.0",
+      title: "Lecture Document Generator v2.1",
       caption: "Batch slide PDF queue, OCR fallback, and automated textbook .docx synthesis.",
+      imagePath: "/images/projects/lecture-doc-thumb.webp",
       placeholderVariant: "dashboard",
       highlights: ["Windows .exe", "PyMuPDF + winocr", "Gemini AI"],
     },
     screenshots: [
       {
-        title: "Batch Processing Queue & API Settings",
-        caption: "Desktop studio allowing 1–5 slide decks to be queued and synthesized cleanly.",
+        title: "Desktop Studio Queue & Live Activity Console",
+        caption: "Queue up to 5 PDF decks (page count & size preview), toggle Dark Mode, watch real-time synthesis logs, and open finished .docx guides or the output folder in one click.",
+        imagePath: "/images/projects/lecture-doc/lecture-doc-ui.webp",
         placeholderVariant: "dashboard",
-        highlights: ["CustomTkinter GUI", "Docx Export"],
+        highlights: ["Multi-PDF Queue", "One-Click .docx Open"],
       },
     ],
     videos: [
-      {
-        title: "Lecture Doc Generator Workflow Demo",
-        caption: "Add demo video link in src/lib/data.ts.",
-        duration: "02:00",
-      },
+      // {
+      //   title: "Lecture Doc Generator Workflow Demo",
+      //   caption: "Add demo video link in src/lib/data.ts.",
+      //   duration: "02:00",
+      // },
     ],
     caseStudy: {
       overview:
-        "A packaged Windows desktop utility (`LectureDocGenerator.exe`) converting university lecture slide PDFs — including image-only Canva and PowerPoint decks — into cleanly structured Microsoft Word study guides.",
+        "A packaged Windows desktop utility (LectureDocGenerator.exe) converting university lecture slide PDFs — including image-only Canva and PowerPoint decks — into cleanly structured Microsoft Word study guides.",
       challenge:
         "Lecture slides often consist of sparse bullet points or rasterized slide images that lack full explanatory context for exam preparation.",
       solution:
-        "Combined PyMuPDF text/image extraction with native Windows OCR (`winocr`) and Google Gemini synthesis to generate structured Word documents via `python-docx`.",
+        "Combined PyMuPDF text/image extraction with native Windows OCR (winocr) and Google Gemini synthesis to generate structured Word documents via python-docx.",
       architecture:
-        "CustomTkinter GUI (`gui.py`) orchestrating a headless Python extraction, OCR, LLM synthesis, and `python-docx` formatting pipeline.",
+        "CustomTkinter GUI (gui.py) orchestrating a headless Python extraction, OCR, LLM synthesis, and python-docx formatting pipeline.",
       keyFeatures: [
         "Multi-deck PDF queue processing with real-time progress tracking",
         "Hybrid text extraction + Windows OCR fallback for image-based slides",
-        "Gemini-powered expansion into textbook-style explanations and `.docx` output",
-        "Packaged as a zero-setup standalone Windows `.exe` release",
+        "Gemini-powered expansion into textbook-style explanations and .docx output",
+        "Packaged as a zero-setup standalone Windows .exe release",
       ],
       outcomes: [
         "Eliminated manual slide transcription and formatting overhead for students",
@@ -1560,24 +1566,26 @@ export const projects: Project[] = [
     published: true,
     thumbnail: {
       title: "PureClip Desktop Video Suite",
-      caption: "Privacy-first metadata cleaning and intelligent video compression.",
+      caption: "Privacy-first metadata stripping, instant remuxing, and FFmpeg 7.1 video compression across Windows, macOS & Linux.",
+      imagePath: "/images/projects/pureclip-thumb.webp",
       placeholderVariant: "terminal",
       highlights: ["Electron 35", "Bundled FFmpeg 7.1", "Up to 75% Smaller"],
     },
     screenshots: [
       {
-        title: "Transcoding Presets & Privacy Cleaner",
-        caption: "One-click camera telemetry removal and target bitrate tuning.",
+        title: "Full Formatting, Profile & Privacy Studio",
+        caption: "Inspect source resolution, codec, FPS, and duration — convert between MP4 (H.264), WebM (VP9), MKV, MOV, MP3, and 2-Pass GIF with Instant Remux, Balanced (~65–75% smaller), High Quality, or Compact profiles plus GPS metadata removal & FastStart toggles.",
+        imagePath: "/images/projects/pureclip/pureclip-ui.webp",
         placeholderVariant: "terminal",
-        highlights: ["GPS Stripping", "Cross-Platform"],
+        highlights: ["MP4 / WebM / GIF", "Privacy Clean Engine"],
       },
     ],
     videos: [
-      {
-        title: "PureClip Compression Benchmark Demo",
-        caption: "Add benchmark/demo clip in src/lib/data.ts.",
-        duration: "01:40",
-      },
+      // {
+      //   title: "PureClip Compression Benchmark Demo",
+      //   caption: "Add benchmark/demo clip in src/lib/data.ts.",
+      //   duration: "01:40",
+      // },
     ],
     caseStudy: {
       overview:
@@ -1609,10 +1617,10 @@ export const projects: Project[] = [
     year: "2026",
     role: "Algorithm & Python GUI Developer",
     shortDescription:
-      "Python desktop application implementing 8 custom compression engines — from 2D DPCM lossless `.icomp` binary encoding to frequency-quantized smart compression.",
+      "Python desktop application implementing 8 custom compression engines — from 2D DPCM lossless .icomp binary encoding to frequency-quantized smart compression.",
     techStack: ["Python", "Desktop GUI", "Algorithms"],
     contributions: [
-      "Custom `.icomp` Binary Format Design",
+      "Custom .icomp Binary Format Design",
       "2D DPCM Lossless & Smart Binary Modes",
       "Delta-RLE Text String Encoders",
       "PyInstaller & Nuitka Native Builds",
@@ -1643,48 +1651,71 @@ export const projects: Project[] = [
       steps: [
         "Download either Windows ZIP archive (no Python installation required).",
         "Right-click the downloaded ZIP file and click Extract All.",
-        "Double-click PixelScan.exe to open the CustomTkinter studio and switch between Direct File Formatter (WebP/JPEG/PNG) or the 8 `.icomp` compression engines & lossless verifier.",
+        "Double-click PixelScan.exe to open the CustomTkinter studio and switch between Direct File Formatter (WebP/JPEG/PNG) or the 8 .icomp compression engines & lossless verifier.",
       ],
       notes: [
-        "If Windows SmartScreen displays a prompt on first launch, choose More info -> Run anyway.",
+        "If Windows SmartScreen displays a prompt on first launch, choose More info → Run anyway.",
       ],
     },
     featured: false,
     published: true,
     thumbnail: {
-      title: "PixelScan Compression Engine",
+      title: "PixelScan — Image Compression Suite",
       caption: "8 selectable lossless and binary image codecs packaged in a Python GUI.",
+      imagePath: "/images/projects/pixelscan-thumb.webp",
       placeholderVariant: "dashboard",
       highlights: ["8 Codecs", "100% Lossless Mode", "60% Smaller Smart Mode"],
     },
     screenshots: [
       {
-        title: "Algorithm Selector & Reconstruction View",
-        caption: "Compare binary lossless, binary smart, and text-delta modes side by side.",
+        title: "8 Compression Engines & Binary Studio",
+        caption: "Switch between Binary Smart Mode, 2D DPCM Binary Lossless Mode, and 6 readable string codecs (Delta-RLE, Pattern Deduplication, Palette, HEX, RGB RLE, Raw Pixel List) with live .icomp byte savings.",
+        imagePath: "/images/projects/pixelscan/pixelscan-compress.webp",
         placeholderVariant: "dashboard",
-        highlights: ["2D DPCM", "Exact Pixel Match"],
+        highlights: ["Binary Smart & Lossless", "8 Codecs"],
+      },
+      {
+        title: "Decompress & Reconstruct (.icomp → PNG / WebP / JPEG)",
+        caption: "Load any .icomp archive, reconstruct millions of pixels in fractions of a second (0.127s), inspect live preview, and save to Lossless PNG, Modern WebP, or Quality JPEG.",
+        imagePath: "/images/projects/pixelscan/pixelscan-decompress.webp",
+        placeholderVariant: "dashboard",
+        highlights: ["Fast Reconstruction", "Multi-Format Export"],
+      },
+      {
+        title: "Lossless Pixel-for-Pixel Verifier",
+        caption: "Audit reconstructed output against the original image pixel by pixel — confirming zero mismatched pixels in lossless mode or exact quantization delta counts in smart mode.",
+        imagePath: "/images/projects/pixelscan/pixelscan-verifier.webp",
+        placeholderVariant: "analytics",
+        highlights: ["0-Error Audit", "Diff Telemetry"],
+      },
+      {
+        title: "Direct Image Formatter (WebP, JPEG & PNG)",
+        caption: "Convert images directly into optimized WebP (95% / 85% / 75% / 100% Lossless), JPEG, or PNG with automatic size-savings telemetry (+76.1% smaller on 2 MB test media).",
+        imagePath: "/images/projects/pixelscan/pixelscan-formatter.webp",
+        placeholderVariant: "dashboard",
+        highlights: ["WebP & JPEG Presets", "Dark/Light Studio UI"],
       },
     ],
     videos: [
-      {
-        title: "PixelScan Compression & Reconstruction Demo",
-        caption: "Add demo clip in src/lib/data.ts.",
-        duration: "01:30",
-      },
+      // {
+      //   title: "PixelScan Compression & Reconstruction Demo",
+      //   caption: "Add demo clip in src/lib/data.ts.",
+      //   duration: "01:30",
+      // },
     ],
     caseStudy: {
       overview:
-        "PixelScan explores low-level image representation and compression in Python — scanning pixel matrices into custom `.icomp` binary packages and reconstructing images with exact mathematical fidelity in lossless modes.",
+        "PixelScan explores low-level image representation and compression in Python — scanning pixel matrices into custom .icomp binary packages and reconstructing images with exact mathematical fidelity in lossless modes.",
       challenge:
         "Naive ASCII text encoding of pixel strings introduces ~300% file bloat compared to raw binary streams.",
       solution:
-        "Engineered pure binary engines (`bin_smart` with frequency quantization and `bin_lossless` with 2D DPCM spatial prediction) alongside educational text-based encoders (`delta-RLE`), achieving ~60% reduction over standard JPEGs in smart mode.",
+        "Engineered pure binary engines (bin_smart with frequency quantization and bin_lossless with 2D DPCM spatial prediction) alongside educational text-based encoders (delta-RLE), achieving ~60% reduction over standard JPEGs in smart mode.",
       architecture:
         "Python core codec engine wrapped in a desktop GUI and compiled to standalone executables via PyInstaller and Nuitka.",
       keyFeatures: [
         "8 selectable compression engines spanning binary smart, binary lossless, and text RLE",
         "Zero pixel reconstruction error in 2D DPCM lossless mode",
-        "Custom `.icomp` container packaging and decompression",
+        "Custom .icomp container packaging and decompression",
       ],
       outcomes: [
         "Achieved 11.12 KB output on a 27.41 KB test JPEG (~60% savings) in binary smart mode",
@@ -1798,14 +1829,14 @@ export const projects: Project[] = [
       challenge:
         "Most video players only allow one subtitle track at a time, lose loaded local subtitles on refresh, and offer no quick way to fix sync delays or move captions independently.",
       solution:
-        "Built a Chrome Side Panel (`Alt+S`) and toolbar popup alongside a draggable on-video overlay supporting UTF-8 scripts (Sinhala, English, Tamil, Japanese, etc.), independent ±0.1s/±0.5s sync offsets, D-Pad 2D positioning, custom styling, and persistent browser caching.",
+        "Built a Chrome Side Panel (Alt+S) and toolbar popup alongside a draggable on-video overlay supporting UTF-8 scripts (Sinhala, English, Tamil, Japanese, etc.), independent ±0.1s/±0.5s sync offsets, D-Pad 2D positioning, custom styling, and persistent browser caching.",
       architecture:
         "React 18 + TypeScript + Vite extension bundling the toolbar popup, Chrome Side Panel, standalone HLS player, and background/content-script overlay manager.",
       keyFeatures: [
         "Watch with two synchronized subtitle tracks at once over streaming players (YouTube, MP4, HLS) or the standalone player",
         "Full Unicode/UTF-8 rendering for Sinhala, Tamil, English, Spanish, French, Japanese, and more",
         "Independent sync offsets (±0.1s / ±0.5s buttons and keyboard shortcuts) plus auto-saved storage across page refreshes",
-        "Drag-and-drop `.srt` / `.vtt` loading with font sizing, custom text colors, background opacity presets, and D-Pad 2D positioning",
+        "Drag-and-drop .srt / .vtt loading with font sizing, custom text colors, background opacity presets, and D-Pad 2D positioning",
       ],
       outcomes: [
         "Kept loaded subtitle tracks intact across page reloads and live style edits using browser storage caching",
@@ -1855,7 +1886,7 @@ export const projects: Project[] = [
       },
       {
         title: "Therapist Management & Schedule Grid",
-        caption: "Manage therapist records (`Dr. Marsha Linehan`, `Dr. Carl Jung`, `Dr. Albert Ellis`, `Dr. Marsha Ellis`) and map hourly weekly availability slots.",
+        caption: "Manage therapist records (Dr. Marsha Linehan, Dr. Carl Jung, Dr. Albert Ellis, Dr. Marsha Ellis) and map hourly weekly availability slots.",
         imagePath: "/images/projects/serenity/serenity-schedule.webp",
         placeholderVariant: "dashboard",
         highlights: ["Weekly Time Grid", "Master Availability"],
@@ -1888,6 +1919,7 @@ export const projects: Project[] = [
         caption: "Complete desktop walkthrough covering Admin & Receptionist logins, Therapist Schedule Manager (availability, overtime & leave exceptions), patient intake, session booking, and payment tracking.",
         duration: "03:57",
         url: "https://usobczugezbdizrbrtvr.supabase.co/storage/v1/object/public/portfolio/projects_videos/videos/SMHTC-DEMO-V1_formatted.webm",
+        poster: "/images/projects/videos/serenity-poster.webp",
       },
     ],
     caseStudy: {
@@ -1896,14 +1928,14 @@ export const projects: Project[] = [
       challenge:
         "Mental health clinics need accurate coordination between therapist master schedules, one-off leave/overtime exceptions, patient multi-program enrollments, and upfront session payments without double-bookings or slow database queries.",
       solution:
-        "Designed clean JPA/Hibernate 6.6 entity relationships backed by Ehcache second-level JCache caching alongside dedicated Admin (`Therapists`, `Therapy Programs`, `User Management`, `Reports`) and Receptionist (`Register Patient`, `Patient List`, `Schedule Session`, `Payments`) workflows.",
+        "Designed clean JPA/Hibernate 6.6 entity relationships backed by Ehcache second-level JCache caching alongside dedicated Admin (Therapists, Therapy Programs, User Management, Reports) and Receptionist (Register Patient, Patient List, Schedule Session, Payments) workflows.",
       architecture:
         "Layered MVC + BO/DAO architecture built on Java 21, JavaFX 21, Hibernate Core 6.6, MySQL, Ehcache JCache, Lombok, and JUnit 5 verification.",
       keyFeatures: [
         "Separate role-based dashboards for Clinic Admins and Receptionists after login",
         "Interactive hourly Therapist Schedule Manager supporting Master Rules, Negative Exceptions (Unavailable), Overtime slots, and Booked sessions",
         "Full patient registration capturing emergency contacts, insurance policy details, intake notes, and program enrollment",
-        "Session booking & payment workspace supporting completion, rescheduling, and `PAID` status tracking with Hibernate + Ehcache caching",
+        "Session booking & payment workspace supporting completion, rescheduling, and PAID status tracking with Hibernate + Ehcache caching",
       ],
       outcomes: [
         "Delivered verified layered ORM architecture with JUnit 5 unit coverage",
